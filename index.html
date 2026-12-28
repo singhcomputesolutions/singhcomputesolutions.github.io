@@ -2,30 +2,314 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Singh Compute Solutions</title>
+<meta name="claude:search" content="A one-page portfolio site for Singh Compute Solutions, an app developer for Apple devices. Opens on a line-up of a laptop, tablet, phone and watch running the Tech Vitals app, then lets visitors switch between app screens, try a swipeable touch screen test, see the services on offer and get an email contact. Clean product-page look with large centred type, white and pale grey tiles and blue buttons, plus a black dark mode.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Singh Compute Solutions designs and builds apps for iPhone, iPad, Apple Watch and Mac. See the work and get in touch.">
+<meta property="og:title" content="Singh Compute Solutions, apps for the Apple ecosystem">
+<meta property="og:description" content="Apps for iPhone, iPad, Apple Watch and Mac. See the work and get in touch.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://singhcomputesolutions.github.io/">
+<meta property="og:image" content="https://singhcomputesolutions.github.io/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.png">
+<script>
+{ // Light or dark: the visitor's choice first, then the page's host, then the device setting.
+  const root = document.documentElement, mq = matchMedia('(prefers-color-scheme: dark)');
+  let choice = null;
+  try { choice = localStorage.getItem('scs-theme'); } catch {}
+  const apply = () => {
+    const night = (choice || root.dataset.theme || (mq.matches ? 'dark' : 'light')) === 'dark';
+    root.classList.toggle('night', night);
+    document.dispatchEvent(new Event('themechange'));
+  };
+  window.flipTheme = () => {
+    choice = root.classList.contains('night') ? 'light' : 'dark';
+    try { localStorage.setItem('scs-theme', choice); } catch {}
+    apply();
+  };
+  mq.addEventListener('change', apply);
+  new MutationObserver(() => { choice = null; apply(); }).observe(root, { attributeFilter: ['data-theme'] });
+  apply();
+}
+</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <style>
-    :root { color-scheme: light dark; }
-    body {
-        font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
-        max-width: 720px;
-        margin: 0 auto;
-        padding: 32px 20px 64px;
-    }
-    h1 { font-size: 2em; }
-    li { margin-bottom: 0.4em; }
+:root{color-scheme:light;
+  --bg:#fff;--tile:#f5f5f7;--card:#fff;--ink:#1d1d1f;--soft:#6e6e73;--line:#d2d2d7;
+  --btn:#0071e3;--btn2:#0077ed;--link:#06c;--bar:rgba(251,251,253,.8);--pill:#e8e8ed;--shade:rgba(0,0,0,.22)}
+:root.night{color-scheme:dark;
+  --bg:#000;--tile:#161617;--card:#1d1d1f;--ink:#f5f5f7;--soft:#a1a1a6;--line:#424245;
+  --link:#2997ff;--bar:rgba(22,22,23,.8);--pill:#333336;--shade:rgba(0,0,0,.7)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.47 -apple-system,BlinkMacSystemFont,Inter,system-ui,sans-serif;letter-spacing:-.016em;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,p,ul,figure{margin:0;padding:0}
+h1,h2,h3{font-weight:600;text-wrap:balance}
+h1{font-size:clamp(40px,6.4vw,80px);line-height:1.05;letter-spacing:-.03em}
+h2{font-size:clamp(34px,5vw,56px);line-height:1.07;letter-spacing:-.025em}
+h3{font-size:clamp(24px,2.7vw,32px);line-height:1.13;letter-spacing:-.02em}
+img{display:block;max-width:100%;height:auto}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+button{font:inherit;letter-spacing:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--btn);outline-offset:3px;border-radius:12px}
+.wrap{width:min(1200px,100% - 40px);margin-inline:auto}
+.big{font-size:clamp(19px,2.1vw,24px);line-height:1.38;color:var(--soft);text-wrap:pretty}
+.dk,.night .lt{display:none}.night .dk{display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 22px;border-radius:980px;background:var(--btn);color:#fff}
+.btn:hover{background:var(--btn2);text-decoration:none}
+.more{display:inline-flex;align-items:center;min-height:44px;color:var(--link);font-size:19px}
+.more:hover{text-decoration:underline}
+.more::after{content:"";width:.42em;height:.42em;margin:.1em 0 0 .4em;border:solid;border-width:2px 2px 0 0;transform:rotate(45deg)}
+.acts{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;justify-content:center}
+
+.top{position:sticky;top:0;z-index:9;background:var(--bar);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px)}
+.top .wrap{display:flex;align-items:center;gap:30px;height:52px;font-size:14px;letter-spacing:-.01em}
+.top a{display:flex;align-items:center;min-height:44px;color:var(--ink);opacity:.82}
+.top a:hover{opacity:1;text-decoration:none}
+.top .brand{margin-right:auto;font-size:17px;font-weight:600;opacity:1;white-space:nowrap}
+.top nav{display:flex;gap:30px}
+#theme{display:grid;place-items:center;width:44px;height:44px;margin-right:-12px}
+
+/* Devices. --w is the outer width; every other size follows from it. */
+.phone,.pad,.lap,.watch{position:relative;width:var(--w)}
+.phone{padding:calc(var(--w)*.035);border-radius:calc(var(--w)*.175);background:#0b0b0c;box-shadow:inset 0 0 0 calc(var(--w)*.009) #8e8e93,0 calc(var(--w)*.08) calc(var(--w)*.16) calc(var(--w)*-.05) var(--shade)}
+.phone .scr{position:relative;aspect-ratio:750/1631;border-radius:calc(var(--w)*.142);overflow:hidden;background:#f2f2f7}
+.phone .scr::after{content:"";position:absolute;top:1.6%;left:50%;width:29%;height:3.9%;border-radius:99px;background:#000;transform:translateX(-50%)}
+.scr img{width:100%;height:100%;object-fit:cover}
+.pad{padding:calc(var(--w)*.03);border-radius:calc(var(--w)*.06);background:#0b0b0c;box-shadow:inset 0 0 0 calc(var(--w)*.004) #8e8e93,0 calc(var(--w)*.05) calc(var(--w)*.1) calc(var(--w)*-.03) var(--shade)}
+.pad img{width:100%;border-radius:calc(var(--w)*.032)}
+.lap .lid{width:84%;margin:auto;padding:1.5% 1.5% 2%;border-radius:calc(var(--w)*.02) calc(var(--w)*.02) 0 0;background:#0b0b0c;box-shadow:inset 0 0 0 calc(var(--w)*.0018) #7c7c80}
+.lap .lid img{width:100%;border-radius:calc(var(--w)*.008) calc(var(--w)*.008) 0 0}
+.lap .base{height:calc(var(--w)*.022);border-radius:2px 2px calc(var(--w)*.02) calc(var(--w)*.02);background:linear-gradient(#e3e4e6,#b9babd 45%,#87888b);box-shadow:0 calc(var(--w)*.02) calc(var(--w)*.04) calc(var(--w)*-.008) var(--shade)}
+.lap .base::before{content:"";display:block;width:14%;height:38%;margin:auto;border-radius:0 0 9px 9px;background:#9b9ca0}
+.watch{padding:calc(var(--w)*.075);border-radius:calc(var(--w)*.27);background:#0b0b0c;box-shadow:inset 0 0 0 calc(var(--w)*.02) #6e6e73,0 calc(var(--w)*.1) calc(var(--w)*.18) calc(var(--w)*-.05) var(--shade)}
+.watch::before,.watch::after{content:"";position:absolute;z-index:-1;left:14%;right:14%;height:34%;background:#2c2c2e}
+.watch::before{bottom:97%;border-radius:calc(var(--w)*.1) calc(var(--w)*.1) 0 0;-webkit-mask:linear-gradient(transparent,#000 90%);mask:linear-gradient(transparent,#000 90%)}
+.watch::after{top:97%;border-radius:0 0 calc(var(--w)*.1) calc(var(--w)*.1);-webkit-mask:linear-gradient(#000 10%,transparent);mask:linear-gradient(#000 10%,transparent)}
+.night .watch::before,.night .watch::after{background:#3a3a3c}
+.watch img{width:100%;border-radius:calc(var(--w)*.2)}
+
+.hero{padding-top:clamp(52px,7vw,92px);text-align:center;overflow:clip}
+.hero h1{max-width:12.5em;margin-inline:auto}
+.hero .big{max-width:35em;margin:20px auto 22px}
+.line{container-type:inline-size;width:min(1180px,100% - 40px);margin:clamp(36px,5vw,64px) auto 0}
+.line>div{position:relative;height:51.5cqw}
+.line .lap{--w:76cqw;margin:auto}
+.line .pad{--w:27cqw;position:absolute;left:0;bottom:1.5cqw}
+.line .phone{--w:16cqw;position:absolute;right:11cqw;bottom:1.5cqw}
+.line .watch{--w:9.6cqw;position:absolute;right:0;bottom:5cqw;isolation:isolate}
+@keyframes rise{from{transform:translateY(40px);opacity:0}}
+@media(prefers-reduced-motion:no-preference){.line>div{animation:rise .9s cubic-bezier(.2,.7,.2,1)}}
+
+section{padding-top:clamp(84px,11vw,150px)}
+.head{max-width:760px}
+.head img{width:76px;height:76px;margin-bottom:20px}
+.head .big{margin-top:16px}
+.look{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:32px;align-items:center;margin-top:44px;padding:56px clamp(24px,6vw,84px);border-radius:28px;background:var(--tile)}
+.pick{display:grid;gap:12px;justify-items:start}
+.pick button{padding:13px 24px;border-radius:28px;background:var(--pill);text-align:left;font-weight:600}
+.pick button:hover{background:var(--line)}
+.pick span{display:none;margin-top:3px;font-weight:400;color:var(--soft)}
+.pick [aria-pressed=true]{padding:18px 24px;background:var(--card)}
+.pick [aria-pressed=true] span{display:block}
+.show{display:grid;justify-items:center;gap:12px}
+.show .phone{--w:min(312px,70vw)}
+.grid{position:absolute;inset:0;z-index:2;display:none;grid-template:repeat(12,1fr)/repeat(6,1fr);touch-action:none;cursor:crosshair;user-select:none;-webkit-user-select:none}
+.grid.on{display:grid}
+.grid i{background:#e8e8ed;border:1px solid #c7c7cc}
+.grid i.off{background:#30d158;opacity:0;transition:opacity .4s .12s,background-color .08s}
+#hint{min-height:1.47em;color:var(--soft)}
+
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px;margin-top:20px}
+.bento>div{display:flex;flex-direction:column;grid-column:span 3;border-radius:28px;background:var(--tile);overflow:hidden;padding:44px 40px 0;container-type:inline-size}
+.bento p{margin-top:10px;color:var(--soft);font-size:19px;line-height:1.42;max-width:28em}
+.bento .wide{grid-column:1/-1;background:#000;color:#f5f5f7;text-align:center;align-items:center;padding-top:60px}
+.night .bento .wide{background:var(--tile)}
+.bento .wide p{color:#a1a1a6}
+.wide .lap{--w:min(94cqw,900px);margin:44px 0 48px}
+.bento .pad{--w:min(88cqw,440px);margin:40px auto -34%}
+.trio{position:relative;isolation:isolate;flex:1;display:flex;justify-content:center;align-items:center;gap:5cqw;padding:80px 0 84px}
+.trio .watch{--w:27cqw}
+.bento .third{grid-column:span 2;padding-bottom:40px}
+.third svg,.third b{height:64px;margin-bottom:26px}
+.third b{font-size:76px;line-height:64px;font-weight:600;letter-spacing:-.04em;color:var(--link)}
+.third svg{width:64px;fill:none;stroke:var(--link);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.third h3{font-size:24px}.third p{font-size:17px}
+
+.jobs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:44px}
+.jobs>div{padding:32px 28px 36px;border-radius:28px;background:var(--tile)}
+.jobs svg{display:block;width:48px;height:48px;margin-bottom:44px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.jobs h3{font-size:22px;line-height:1.2}
+.jobs p{margin-top:10px;color:var(--soft)}
+
+.contact{margin-top:clamp(84px,11vw,150px);padding-block:clamp(72px,9vw,120px);background:var(--tile);text-align:center}
+.addr{margin-block:18px 26px;font-size:clamp(21px,3.2vw,32px);letter-spacing:-.02em;color:var(--soft);overflow-wrap:anywhere}
+.ask{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:64px;padding-top:32px;border-top:1px solid var(--line);list-style:none;text-align:left}
+.ask b{display:block;font-weight:600}.ask li{color:var(--soft)}
+footer{background:var(--tile);color:var(--soft);font-size:13px;line-height:1.45;letter-spacing:-.005em}
+footer .wrap{padding-block:18px 26px;border-top:1px solid var(--line)}
+footer div div{display:flex;flex-wrap:wrap;gap:0 24px;justify-content:space-between;align-items:center;margin-top:8px}
+footer a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink)}
+
+@media(max-width:1000px){.jobs{grid-template-columns:repeat(2,minmax(0,1fr))}.jobs svg{margin-bottom:28px}}
+@media(max-width:760px){
+  .top nav a:not(:last-child){display:none}.top .wrap{gap:12px}
+  .line{width:100%}
+  .line>div{height:93cqw}
+  .line .lap{--w:112cqw;margin-left:-6cqw}
+  .line .pad{--w:45cqw;left:5cqw;bottom:2cqw}
+  .line .phone{--w:30cqw;right:17cqw;bottom:2cqw}
+  .line .watch{--w:18cqw;right:3cqw;bottom:9cqw}
+  .look{grid-template-columns:minmax(0,1fr);padding:36px 20px;gap:22px}
+  .show{order:-1}.pick{justify-items:stretch}
+  .bento>div,.bento .third{grid-column:1/-1;padding-inline:26px}.bento .wide{padding-inline:16px}
+  .ask{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:520px){.jobs{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.grid i.off{transition:none}}
 </style>
 </head>
-<body>
+<body id="top">
+<header class="top"><div class="wrap">
+  <a class="brand" href="#top">Singh Compute Solutions</a>
+  <nav aria-label="Main"><a href="#work">Tech Vitals</a><a href="#services">Services</a><a href="#contact">Contact</a></nav>
+  <button id="theme" type="button" aria-label="Switch to dark mode">
+    <svg class="lt" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.500 10.500z"/></svg>
+    <svg class="dk" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.500"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.400 1.400M17.600 17.600 19 19M5 19l1.400-1.400M17.600 6.400 19 5"/></svg>
+  </button>
+</div></header>
 
-<h1>Singh Compute Solutions</h1>
+<main>
+<div class="hero">
+  <div class="wrap">
+    <h1>I design and build apps for the Apple ecosystem</h1>
+    <p class="big">Singh Compute Solutions makes apps for iPhone, iPad, Apple Watch and Mac. Some are my own, and some are for clients.</p>
+    <div class="acts"><a class="btn" href="#contact">Tell me about your app</a><a class="more" href="#work">See my work</a></div>
+  </div>
+  <div class="line"><div role="img" aria-label="Tech Vitals showing a health score on a Mac, an iPad, an iPhone and an Apple Watch">
+    <div class="lap"><div class="lid"><img src="img/mac-health.jpg" width="1800" height="1125" alt=""></div><div class="base"></div></div>
+    <div class="pad"><img src="img/ipad-health.jpg" width="1100" height="1467" alt=""></div>
+    <div class="phone"><div class="scr"><img class="lt" src="img/iphone-health-light.jpg" alt=""><img class="dk" src="img/iphone-health-dark.jpg" alt=""></div></div>
+    <div class="watch"><img src="img/watch-health.jpg" width="416" height="496" alt=""></div>
+  </div></div>
+</div>
 
-<h2>Apps</h2>
-<ul>
-    <li><a href="tech-vitals/">Tech Vitals</a> – a health check for your iPhone, iPad, Mac and Apple Watch. <a href="tech-vitals/privacy-policy.html">Privacy policy</a></li>
-</ul>
+<section id="work"><div class="wrap">
+  <div class="head"><img src="img/icon.png" width="76" height="76" alt="">
+    <h2>Tech Vitals</h2>
+    <p class="big">My own app. It checks the device it runs on, scores its health out of 100 and tells you what to fix.</p>
+  </div>
+  <div class="look">
+    <div class="pick" id="pick" role="group" aria-label="Choose a screen to see">
+      <button type="button" data-s="health-light" aria-pressed="true">Health score<span>One number for storage, temperature, battery and test results, with the steps to fix each problem.</span></button>
+      <button type="button" data-s="tests" aria-pressed="false">Hardware tests<span>Hands-on checks, from the touch screen and speakers to the cameras and GPS.</span></button>
+      <button type="button" data-s="performance" aria-pressed="false">Live performance<span>Processor, memory and network use, updated every second.</span></button>
+      <button type="button" data-s="storage" aria-pressed="false">Storage<span>What is used, what is free now, and what the system can clear for you.</span></button>
+      <button type="button" data-s="sensors" aria-pressed="false">Sensors<span>Only the sensors your device has, with live readings to tap into.</span></button>
+    </div>
+    <div class="show">
+      <div class="phone"><div class="scr"><img id="shot" src="img/iphone-health-light.jpg" width="750" height="1631" alt="Health score screen in Tech Vitals"><div class="grid" id="grid" aria-hidden="true"></div></div></div>
+      <button class="more" id="test" type="button">Try its touch screen test</button>
+      <p id="hint" role="status"></p>
+    </div>
+  </div>
+  <div class="bento">
+    <div class="wide"><h3>Live readings on the Mac</h3><p>Processor, memory and network in one window, and in the menu bar while you work.</p>
+      <div class="lap"><div class="lid"><img src="img/mac-performance.jpg" width="1800" height="1125" loading="lazy" alt="Performance screen in Tech Vitals on a Mac, with processor, memory and network graphs"></div><div class="base"></div></div></div>
+    <div><h3>Its own Apple Watch app</h3><p>Health score, storage and sensors for the watch itself.</p>
+      <div class="trio"><div class="watch"><img src="img/watch-storage.jpg" width="416" height="496" loading="lazy" alt="Storage on Apple Watch, 67% used"></div><div class="watch"><img src="img/watch-health.jpg" width="416" height="496" loading="lazy" alt="Health score of 100 on Apple Watch"></div><div class="watch"><img src="img/watch-sensors.jpg" width="416" height="496" loading="lazy" alt="Seven sensors found on Apple Watch"></div></div></div>
+    <div><h3>Laid out for iPad</h3><p>Wide graphs and tabs along the top make use of the larger screen.</p>
+      <div class="pad"><img src="img/ipad-performance.jpg" width="1100" height="1467" loading="lazy" alt="Performance screen in Tech Vitals on iPad"></div></div>
+    <div class="third"><b>13</b><h3>Hands-on hardware tests</h3><p>Run them one by one, or all in a row.</p></div>
+    <div class="third"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="5" y="5" width="24" height="24" rx="7"/><rect x="35" y="5" width="24" height="24" rx="7"/><rect x="5" y="35" width="54" height="24" rx="7"/></svg><h3>Useful without opening it</h3><p>Home Screen and Lock Screen widgets, plus Siri and Shortcuts.</p></div>
+    <div class="third"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 5h24l14 14v40H14zM38 5v14h14M23 33h20M23 41h20M23 49h12"/></svg><h3>A report to hand over</h3><p>Everything it finds goes into a PDF you can share or print.</p></div>
+  </div>
+</div></section>
 
-<p>Contact: <a href="mailto:singhsubham599@icloud.com">singhsubham599@icloud.com</a></p>
+<section id="services"><div class="wrap">
+  <h2>What I can build for you</h2>
+  <div class="jobs">
+    <div><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="12" y="4" width="20" height="36" rx="5"/><path d="M19 9h6"/></svg><h3>A new iPhone and iPad app</h3><p>Designed and built in SwiftUI, so it looks and behaves the way people expect on their device.</p></div>
+    <div><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="10" y="11" width="24" height="22" rx="6"/><path d="M15 11l1-7h12l1 7M15 33l1 7h12l1-7M22 17v5l4 2"/></svg><h3>Your app on Apple Watch or Mac</h3><p>Tech Vitals runs on both. I can do the same for an app you already have.</p></div>
+    <div><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="5" y="5" width="15" height="15" rx="4"/><rect x="24" y="5" width="15" height="15" rx="4"/><rect x="5" y="24" width="34" height="15" rx="4"/></svg><h3>Widgets, Siri and Shortcuts</h3><p>Put the one thing people open your app for on their Home Screen, Lock Screen or in a voice command.</p></div>
+    <div><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="4"/><path d="M13.500 30.500a12 12 0 0 1 0-17M30.500 13.500a12 12 0 0 1 0 17M8 36a20 20 0 0 1 0-28M36 8a20 20 0 0 1 0 28"/></svg><h3>Apps that use the hardware</h3><p>Bluetooth, motion sensors, cameras, audio, location, haptics and Face ID.</p></div>
+  </div>
+</div></section>
 
+<div class="contact" id="contact"><div class="wrap">
+  <h2>Tell me about your app</h2>
+  <p class="addr" id="addr">singhsubham599@icloud.com</p>
+  <div class="acts"><a class="btn" id="mail" href="mailto:singhsubham599@icloud.com">Write an email</a><button class="more" id="copy" type="button">Copy the address</button></div>
+  <ul class="ask" aria-label="Helpful to include"><li><b>What it does</b>A sentence or two is plenty.</li><li><b>Who it’s for</b>The people who will use it.</li><li><b>New or existing</b>A fresh start, or an app you already have.</li><li><b>Your timing</b>When you’d like it ready.</li></ul>
+</div></div>
+</main>
+<footer><div class="wrap">
+  <p>Apple, iPhone, iPad, Apple Watch, Mac and Siri are trademarks of Apple Inc. Singh Compute Solutions is an independent developer and is not affiliated with Apple. App screens were captured in simulators and on a Mac, with some sample readings.</p>
+  <div><span>Singh Compute Solutions</span><a href="https://singhcomputesolutions.github.io/tech-vitals/">Tech Vitals support</a><a href="https://singhcomputesolutions.github.io/tech-vitals/privacy-policy.html">Privacy policy</a><a href="mailto:singhsubham599@icloud.com">singhsubham599@icloud.com</a></div>
+</div></footer>
+
+<script>
+{
+  const $ = id => document.getElementById(id), root = document.documentElement;
+
+  // Theme switch
+  const label = () => $('theme').setAttribute('aria-label', `Switch to ${root.classList.contains('night') ? 'light' : 'dark'} mode`);
+  $('theme').addEventListener('click', () => flipTheme());
+  document.addEventListener('themechange', label);
+  label();
+
+  // The 6 by 12 grid from Tech Vitals' touch screen test
+  const COLS = 6, ROWS = 12, grid = $('grid'), hint = $('hint'), test = $('test');
+  const cells = Array.from({ length: COLS * ROWS }, () => grid.appendChild(document.createElement('i')));
+  let left = 0;
+  const stop = msg => { grid.classList.remove('on'); hint.textContent = msg; test.textContent = 'Try its touch screen test'; };
+  test.addEventListener('click', () => {
+    if (grid.classList.contains('on')) return stop('');
+    cells.forEach(c => c.classList.remove('off'));
+    left = cells.length;
+    grid.classList.add('on');
+    hint.textContent = 'Swipe over every square';
+    test.textContent = 'Stop the test';
+  });
+  const touch = (x, y) => {
+    const b = grid.getBoundingClientRect();
+    const c = Math.floor((x - b.left) / b.width * COLS), r = Math.floor((y - b.top) / b.height * ROWS);
+    const cell = c >= 0 && c < COLS && cells[r * COLS + c];
+    if (!cell || cell.classList.contains('off')) return;
+    cell.classList.add('off');
+    hint.textContent = `${cells.length - --left} of ${cells.length} squares`;
+    if (!left) setTimeout(stop, 500, 'Touch screen passed');
+  };
+  // Fast swipes arrive as widely spaced points, so fill in the line between them.
+  let last = null;
+  grid.addEventListener('pointerdown', e => { last = [e.clientX, e.clientY]; touch(...last); });
+  grid.addEventListener('pointermove', e => {
+    const to = [e.clientX, e.clientY], from = last || to;
+    const steps = Math.ceil(Math.hypot(to[0] - from[0], to[1] - from[1]) / 8) || 1;
+    for (let i = 1; i <= steps; i++) touch(from[0] + (to[0] - from[0]) * i / steps, from[1] + (to[1] - from[1]) * i / steps);
+    last = to;
+  });
+  grid.addEventListener('pointerleave', () => { last = null; });
+
+  // App screens
+  $('pick').addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    for (const o of $('pick').children) o.setAttribute('aria-pressed', o === b);
+    if (grid.classList.contains('on')) stop('');
+    $('shot').src = `img/iphone-${b.dataset.s}.jpg`;
+    $('shot').alt = `${b.firstChild.textContent} screen in Tech Vitals`;
+  });
+
+  // Contact
+  const EMAIL = $('addr').textContent;
+  $('mail').href = `mailto:${EMAIL}?subject=${encodeURIComponent('An app I have in mind')}&body=${encodeURIComponent('What the app should do:\n\nWho will use it:\n\nNew or existing app:\n\nWhen I’d like it ready:\n')}`;
+  $('copy').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(EMAIL); $('copy').textContent = 'Address copied'; }
+    catch { getSelection().selectAllChildren($('addr')); $('copy').textContent = 'Address selected, now copy it'; }
+  });
+}
+</script>
 </body>
 </html>
