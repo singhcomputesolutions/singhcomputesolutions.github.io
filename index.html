@@ -90,7 +90,7 @@ section{padding-top:clamp(84px,11vw,150px)}
 .head img{width:76px;height:76px;margin-bottom:20px}
 .head .big{margin-top:16px}
 .look{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,350px) minmax(0,350px);gap:clamp(28px,4vw,60px);align-items:center;margin-top:44px;padding:64px clamp(24px,5vw,64px) 40px;border-radius:28px;background:var(--tile)}
-.look>div:first-child b{display:block;margin-bottom:14px;font-size:clamp(84px,9vw,128px);line-height:1;font-weight:600;letter-spacing:-.05em;color:var(--link)}
+.look>div:first-child h3{font-size:clamp(30px,3.2vw,40px);line-height:1.12}.look+.look{margin-top:20px}.look+.bento{margin-top:20px}
 .look>div:first-child p{margin-top:14px;font-size:19px;color:var(--soft)}
 .show{display:grid;justify-items:center;gap:10px;align-self:start;width:100%}
 .phone{position:relative;width:100%}
@@ -111,7 +111,7 @@ section{padding-top:clamp(84px,11vw,150px)}
 .bento .wide{padding:64px 24px 60px}
 .wide .dev{margin-top:40px}
 .bento .full{grid-column:1/-1;align-items:center;text-align:center;padding-block:60px}
-.full>.dev{max-width:820px;margin-top:40px}
+.full>.dev{max-width:1040px;margin-top:40px}
 .trio{display:grid;grid-template-columns:repeat(3,minmax(0,261px));justify-content:center;gap:clamp(24px,7vw,96px);width:100%;margin-top:44px}
 .bento .third{grid-column:span 3;padding-bottom:40px}
 .third svg{height:64px;margin-bottom:26px}
@@ -142,7 +142,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink)
   .line figure{flex:0 0 min(78vw,300px);scroll-snap-align:center}
   .trio{grid-template-columns:minmax(0,230px);gap:44px}
   .look{grid-template-columns:minmax(0,1fr);justify-items:center;padding:40px 24px;gap:44px}
-  .look>div:first-child{text-align:center}.show{width:min(100%,320px)}
+  .look>div:first-child{text-align:center}.look+.look{margin-top:14px}.show{width:min(100%,320px)}
   .bento>div,.bento .third{grid-column:1/-1;padding-inline:26px}.bento .wide,.bento .full{padding-inline:12px}
   .ask{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
@@ -172,9 +172,9 @@ dialog button{position:fixed;top:14px;right:22px;z-index:2;min-height:44px;paddi
     <div class="acts"><a class="btn" href="#contact">Tell me about your app</a><a class="more" href="#work">See my work</a></div>
   </div>
   <div class="line" id="line" tabindex="0" role="group" aria-label="Three screens of Tech Vitals on iPhone">
-    <figure><button class="dev" type="button" aria-label="Enlarge: Performance screen in Tech Vitals on iPhone"><img class="lt" loading="lazy" src="img/iphone-performance.webp" width="1311" height="2708" alt="Performance screen in Tech Vitals on iPhone"><img class="dk" loading="lazy" src="img/iphone-performance-dark.webp" width="1311" height="2708" alt="Performance screen in Tech Vitals on iPhone"></button><figcaption>Live performance<span>Processor and memory, updated every second</span></figcaption></figure>
-    <figure><button class="dev" type="button" aria-label="Enlarge: Health score of 95 in Tech Vitals on iPhone"><img class="lt" loading="lazy" src="img/iphone-health.webp" width="1311" height="2708" alt="Health score of 95 in Tech Vitals on iPhone"><img class="dk" loading="lazy" src="img/iphone-health-dark.webp" width="1311" height="2708" alt="Health score of 95 in Tech Vitals on iPhone"></button><figcaption>Health score<span>One number, with the steps to fix each problem</span></figcaption></figure>
-    <figure><button class="dev" type="button" aria-label="Enlarge: Storage screen in Tech Vitals on iPhone"><img class="lt" loading="lazy" src="img/iphone-storage.webp" width="1311" height="2708" alt="Storage screen in Tech Vitals on iPhone"><img class="dk" loading="lazy" src="img/iphone-storage-dark.webp" width="1311" height="2708" alt="Storage screen in Tech Vitals on iPhone"></button><figcaption>Storage<span>What is used, and what is free right now</span></figcaption></figure>
+    <figure><button class="dev" type="button" aria-label="Enlarge: Battery screen in Tech Vitals on iPhone"><img class="lt" loading="lazy" src="img/iphone-battery-light.webp" width="1311" height="2708" alt="Battery screen in Tech Vitals on iPhone"><img class="dk" loading="lazy" src="img/iphone-battery-dark.webp" width="1311" height="2708" alt="Battery screen in Tech Vitals on iPhone"></button><figcaption>Battery<span>What its numbers mean, in plain words</span></figcaption></figure>
+    <figure><button class="dev" type="button" aria-label="Enlarge: Overview with the health score in Tech Vitals on iPhone"><img class="lt" loading="lazy" src="img/iphone-overview-light.webp" width="1311" height="2708" alt="Overview with the health score in Tech Vitals on iPhone"><img class="dk" loading="lazy" src="img/iphone-overview-dark.webp" width="1311" height="2708" alt="Overview with the health score in Tech Vitals on iPhone"></button><figcaption>Overview<span>One health score, and the next thing to do</span></figcaption></figure>
+    <figure><button class="dev" type="button" aria-label="Enlarge: Learn screen in Tech Vitals on iPhone"><img class="lt" loading="lazy" src="img/iphone-learn-light.webp" width="1311" height="2708" alt="Learn screen in Tech Vitals on iPhone"><img class="dk" loading="lazy" src="img/iphone-learn-dark.webp" width="1311" height="2708" alt="Learn screen in Tech Vitals on iPhone"></button><figcaption>Learn<span>Plain answers to common problems</span></figcaption></figure>
   </div>
   <p class="note">Tech Vitals, my own app. Select any device to enlarge it.</p>
 </div>
@@ -182,26 +182,33 @@ dialog button{position:fixed;top:14px;right:22px;z-index:2;min-height:44px;paddi
 <section id="work"><div class="wrap">
   <div class="head"><img src="img/icon.png" width="76" height="76" alt="">
     <h2>Tech Vitals</h2>
-    <p class="big">My own app. It checks the device it runs on, scores its health out of 100 and tells you what to fix.</p>
+    <p class="big">My own app. It scores the health of your device, tells you what to do next, and helps you check a used one before you buy.</p>
   </div>
   <div class="look">
-    <div><b>13</b><h3>Hands-on hardware tests</h3><p>From the touch screen and speakers to the cameras and GPS. Run them one by one, or all in a row.</p><p>It also lists every sensor your device has, with live readings.</p></div>
+    <div><h3>Test the hardware yourself</h3><p>Up to 13 tests on iPhone, from the touch screen and speakers to the cameras and GPS. Run them one by one, or all in a row.</p><p>The speed test also estimates how well your connection suits video calls, streaming and games.</p></div>
     <div class="show">
-      <div class="phone"><button class="dev" type="button" aria-label="Enlarge: Hardware tests screen in Tech Vitals on iPhone"><img class="lt" loading="lazy" src="img/iphone-tests.webp" width="1311" height="2708" alt="Hardware tests screen in Tech Vitals on iPhone"><img class="dk" loading="lazy" src="img/iphone-tests-dark.webp" width="1311" height="2708" alt="Hardware tests screen in Tech Vitals on iPhone"></button><div class="scr"><div class="grid" id="grid" aria-hidden="true"></div></div></div>
+      <div class="phone"><button class="dev" type="button" aria-label="Enlarge: Check-Up with the hardware tests in Tech Vitals on iPhone"><img class="lt" loading="lazy" src="img/iphone-check-up-light.webp" width="1311" height="2708" alt="Check-Up with the hardware tests in Tech Vitals on iPhone"><img class="dk" loading="lazy" src="img/iphone-check-up-dark.webp" width="1311" height="2708" alt="Check-Up with the hardware tests in Tech Vitals on iPhone"></button><div class="scr"><div class="grid" id="grid" aria-hidden="true"></div></div></div>
       <button class="more" id="test" type="button">Try its touch screen test</button>
       <p id="hint" role="status"></p>
     </div>
-    <div class="show"><button class="dev" type="button" aria-label="Enlarge: Sensors screen in Tech Vitals on iPhone, with four sensors found"><img class="lt" loading="lazy" src="img/iphone-sensors.webp" width="1311" height="2708" alt="Sensors screen in Tech Vitals on iPhone, with four sensors found"><img class="dk" loading="lazy" src="img/iphone-sensors-dark.webp" width="1311" height="2708" alt="Sensors screen in Tech Vitals on iPhone, with four sensors found"></button></div>
+    <div class="show"><button class="dev" type="button" aria-label="Enlarge: Connection quality for calls, streaming and games in Tech Vitals on iPhone"><img class="lt" loading="lazy" src="img/iphone-connection-quality-light.webp" width="1311" height="2708" alt="Connection quality for calls, streaming and games in Tech Vitals on iPhone"><img class="dk" loading="lazy" src="img/iphone-connection-quality-dark.webp" width="1311" height="2708" alt="Connection quality for calls, streaming and games in Tech Vitals on iPhone"></button></div>
+  </div>
+  <div class="look">
+    <div><h3>Buy or sell with confidence</h3><p>The Used-Device Check goes through a second-hand device step by step, and tells you where to look.</p><p>The Device Passport keeps purchase details, warranty dates, repairs and receipts together.</p></div>
+    <div class="show"><button class="dev" type="button" aria-label="Enlarge: A step of the Used-Device Check in Tech Vitals on iPhone"><img class="lt" loading="lazy" src="img/iphone-used-device-check-light.webp" width="1311" height="2708" alt="A step of the Used-Device Check in Tech Vitals on iPhone"><img class="dk" loading="lazy" src="img/iphone-used-device-check-dark.webp" width="1311" height="2708" alt="A step of the Used-Device Check in Tech Vitals on iPhone"></button></div>
+    <div class="show"><button class="dev" type="button" aria-label="Enlarge: Device Passport in Tech Vitals on iPhone"><img class="lt" loading="lazy" src="img/iphone-device-passport-light.webp" width="1311" height="2708" alt="Device Passport in Tech Vitals on iPhone"><img class="dk" loading="lazy" src="img/iphone-device-passport-dark.webp" width="1311" height="2708" alt="Device Passport in Tech Vitals on iPhone"></button></div>
   </div>
   <div class="bento">
-    <div class="wide"><h3>Live readings on the Mac</h3><p>Processor, memory and network in one window, and in the menu bar while you work.</p>
-      <button class="dev" type="button" aria-label="Enlarge: Performance screen in Tech Vitals on MacBook Pro"><img class="lt" loading="lazy" src="img/mac-performance-light.webp" width="3805" height="2297" alt="Performance screen in Tech Vitals on MacBook Pro"><img class="dk" loading="lazy" src="img/mac-performance-dark.webp" width="3805" height="2297" alt="Performance screen in Tech Vitals on MacBook Pro"></button></div>
-    <div class="full"><h3>Its own Apple Watch app</h3><p>Health score, storage and sensors for the watch itself.</p>
-      <div class="trio"><button class="dev" type="button" aria-label="Enlarge: Storage on Apple Watch, 67% used"><img src="img/watch-storage.webp" width="521" height="849" loading="lazy" alt="Storage on Apple Watch, 67% used"></button><button class="dev" type="button" aria-label="Enlarge: Health score of 100 on Apple Watch"><img src="img/watch-health.webp" width="521" height="849" loading="lazy" alt="Health score of 100 on Apple Watch"></button><button class="dev" type="button" aria-label="Enlarge: Seven sensors found on Apple Watch"><img src="img/watch-sensors.webp" width="521" height="849" loading="lazy" alt="Seven sensors found on Apple Watch"></button></div></div>
-    <div class="full"><h3>Laid out for iPad</h3><p>Wide graphs and tabs along the top make use of the larger screen.</p>
-      <button class="dev" type="button" aria-label="Enlarge: Performance screen in Tech Vitals on iPad Pro"><img class="lt" loading="lazy" src="img/ipad-performance.webp" width="2249" height="2936" alt="Performance screen in Tech Vitals on iPad Pro"><img class="dk" loading="lazy" src="img/ipad-performance-dark.webp" width="2249" height="2936" alt="Performance screen in Tech Vitals on iPad Pro"></button></div>
-    <div class="third"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="5" y="5" width="24" height="24" rx="7"/><rect x="35" y="5" width="24" height="24" rx="7"/><rect x="5" y="35" width="54" height="24" rx="7"/></svg><h3>Useful without opening it</h3><p>Home Screen and Lock Screen widgets, plus Siri and Shortcuts.</p></div>
-    <div class="third"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 5h24l14 14v40H14zM38 5v14h14M23 33h20M23 41h20M23 49h12"/></svg><h3>A report to hand over</h3><p>Everything it finds goes into a PDF you can share or print.</p></div>
+    <div class="wide"><h3>Live readings on the Mac</h3><p>Processor, memory and network in one window, and in the menu bar while the app is running. On a MacBook it also shows the battery’s capacity and cycle count.</p>
+      <button class="dev" type="button" aria-label="Enlarge: Performance screen with the sidebar in Tech Vitals on MacBook Pro"><img class="lt" loading="lazy" src="img/mac-performance-light.webp" width="3805" height="2297" alt="Performance screen with the sidebar in Tech Vitals on MacBook Pro"><img class="dk" loading="lazy" src="img/mac-performance-dark.webp" width="3805" height="2297" alt="Performance screen with the sidebar in Tech Vitals on MacBook Pro"></button></div>
+    <div class="full"><h3>Its own Apple Watch app</h3><p>A health score, battery, storage and three hardware tests for the watch itself.</p>
+      <div class="trio"><button class="dev" type="button" aria-label="Enlarge: Battery level on Apple Watch"><img loading="lazy" src="img/watch-battery.webp" width="521" height="849" alt="Battery level on Apple Watch"></button><button class="dev" type="button" aria-label="Enlarge: Health score on Apple Watch"><img loading="lazy" src="img/watch-health-score.webp" width="521" height="849" alt="Health score on Apple Watch"></button><button class="dev" type="button" aria-label="Enlarge: Speaker, haptics and screen tests on Apple Watch"><img loading="lazy" src="img/watch-hardware-tests.webp" width="521" height="849" alt="Speaker, haptics and screen tests on Apple Watch"></button></div></div>
+    <div class="full"><h3>Laid out for iPad</h3><p>A sidebar keeps every screen one tap away.</p>
+      <button class="dev" type="button" aria-label="Enlarge: Overview with the sidebar in Tech Vitals on iPad Pro"><img class="lt" loading="lazy" src="img/ipad-overview-light.webp" width="2936" height="2249" alt="Overview with the sidebar in Tech Vitals on iPad Pro"><img class="dk" loading="lazy" src="img/ipad-overview-dark.webp" width="2936" height="2249" alt="Overview with the sidebar in Tech Vitals on iPad Pro"></button></div>
+    <div class="third"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M36 5 14 36h17l-3 23 22-31H33z"/></svg><h3>Find the faster charger</h3><p>Charger Check compares your chargers and cables by how quickly they fill the battery.</p></div>
+    <div class="third"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M12 46c5-5 6-10 6-20a14 14 0 0 1 28 0c0 10 1 15 6 20zM26 54a6 6 0 0 0 12 0"/></svg><h3>Know before it matters</h3><p>Alerts for low storage, battery level and the end of a warranty.</p></div>
+    <div class="third"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="5" y="5" width="24" height="24" rx="7"/><rect x="35" y="5" width="24" height="24" rx="7"/><rect x="5" y="35" width="54" height="24" rx="7"/></svg><h3>Useful without opening it</h3><p>Widgets for your health score and performance.</p></div>
+    <div class="third"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 5h24l14 14v40H14zM38 5v14h14M23 33h20M23 41h20M23 49h12"/></svg><h3>A report to hand over</h3><p>What it finds goes into a PDF you can save, share or print.</p></div>
   </div>
 </div></section>
 
