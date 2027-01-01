@@ -14,6 +14,7 @@
     }
     h1 { font-size: 2em; margin-bottom: 0.2em; }
     h2 { font-size: 1.25em; margin-top: 2em; }
+    h3 { font-size: 1.05em; margin-top: 1.5em; }
     .updated { color: GrayText; margin-top: 0; }
     li { margin-bottom: 0.4em; }
 </style>
@@ -21,38 +22,100 @@
 <body>
 
 <h1>Tech Vitals Privacy Policy</h1>
-<p class="updated">Effective 29 December 2026</p>
+<p class="updated">Effective 1 January 2027</p>
 
-<p>Tech Vitals is made by Singh Compute Solutions. This policy explains what the app does with information on your iPhone, iPad, Mac and Apple Watch. The short version: <strong>Tech Vitals doesn't collect, sell or share your personal data, and it doesn't track you.</strong></p>
+<p>Tech Vitals is made by Singh Compute Solutions. This policy explains what the app does with information on Apple devices and on Android phones and tablets. The first part applies to every version. After that, read the section for your device: <a href="#apple">iPhone, iPad, Mac and Apple Watch</a> or <a href="#android">Android phones and tablets</a>. The short version: <strong>Tech Vitals doesn't collect, sell or share your personal data, and it doesn't track you.</strong></p>
 
 <h2>No accounts, ads or analytics</h2>
-<p>You don't need to create an account. The app has no advertising, no analytics and no third-party tracking code, and we don't receive any information about you or your device.</p>
+<p>You don't need to create an account. The app has no advertising, no analytics and no third-party tracking code, and it doesn't send us any information about you or your device. Apple and Google may give us crash reports if you've agreed to that on your device, as described below.</p>
 
-<h2>Diagnostics run on your device</h2>
-<p>Health checks, tests and readings are worked out on your device. Some tests need your permission, and you can turn each one off at any time in Settings:</p>
+<h2 id="apple">iPhone, iPad, Mac and Apple Watch</h2>
+
+<h3>Tests and readings</h3>
+<p>Health checks, tests and readings are worked out on your device. The app asks for your permission when you start something that needs it, and you can turn each permission off at any time in Settings:</p>
 <ul>
     <li><strong>Camera:</strong> shows a live preview to test your cameras. No photos or videos are taken or saved.</li>
     <li><strong>Microphone:</strong> listens briefly to test that the microphone works. The sound is kept in a temporary file on your device while the test is open, then deleted. It is never sent anywhere.</li>
-    <li><strong>Location:</strong> tests GPS accuracy and, as iOS requires, shows the name of your Wi-Fi network. Your location isn't stored or shared.</li>
-    <li><strong>Bluetooth:</strong> lists accessories and devices near you. The list isn't stored or shared.</li>
+    <li><strong>Location:</strong> tests GPS accuracy and, on iPhone and iPad, shows the name of your Wi-Fi network, as Apple requires location access for that. Your location isn't stored or shared.</li>
+    <li><strong>Bluetooth:</strong> lists accessories and devices near you when you start a scan. The list isn't stored or shared.</li>
     <li><strong>Motion and barometer:</strong> tests the sensors and shows air pressure. Readings aren't stored or shared.</li>
+    <li><strong>Notifications:</strong> asked for only when you turn on an alert or reminder.</li>
     <li><strong>Face ID or Touch ID:</strong> checks that it works. Apple handles this; the app only learns whether the check succeeded and never receives biometric data.</li>
 </ul>
+<p>The app also shows details such as your Wi-Fi name, network addresses and whether a VPN is on. These are never saved or put in a report. If you copy a network address, it goes to your clipboard, which Apple's Universal Clipboard can share with your other devices nearby. On a Mac, it reads the battery's maximum capacity from the system's power report. Only the capacity is saved; the rest of that report, which can include the battery's serial number, isn't saved or sent.</p>
 
-<h2>What's saved on your device</h2>
-<p>Tech Vitals saves a short daily history of your device's health (such as the health score, battery and storage) so it can show trends. It also saves your hardware test results, benchmark scores, any external drives you choose, your settings and the latest readings for the widgets. The app doesn't send this information to us or anyone else. If you back up your device, for example with iCloud, the backup can include it. On iPhone and iPad, it's deleted from the device when you delete the app. On a Mac, some of it may remain after you delete the app.</p>
-
-<h2>Network connections</h2>
+<h3>What's saved on your device</h3>
 <ul>
-    <li><strong>Speed test:</strong> when you run it, the app downloads and uploads test data with Cloudflare (speed.cloudflare.com). As with any internet connection, Cloudflare can see your IP address. No personal information is sent. See <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare's privacy policy</a>.</li>
-    <li><strong>Apple Watch connection check:</strong> the watch app loads a small test page from apple.com to check that it's online.</li>
+    <li><strong>Daily history:</strong> health score, storage, battery details and number of failed tests, for up to 365 days. Delete it with Clear History.</li>
+    <li><strong>Battery log:</strong> battery level and charging state for the last 30 days. Clear History deletes it too.</li>
+    <li><strong>Battery health you enter or import:</strong> each value with its date, kept until you remove it on the Battery page. From a file you import, the app keeps only the battery values and the date.</li>
+    <li><strong>Hardware test results:</strong> the latest result of each test, kept until you clear the results. On Apple Watch, they're deleted when you delete the watch app.</li>
+    <li><strong>Used-Device Check:</strong> your answers and when you gave them, kept until you start a new check. A serial number or IMEI you type in isn't saved.</li>
+    <li><strong>Charger checks:</strong> the readings and the names you give your chargers, kept until you delete them.</li>
+    <li><strong>Speed tests and benchmarks:</strong> your last five runs of each, with the date and time. Speed tests include the connection type, but not your network name or IP address. Delete them on the Speed Test and Benchmark pages, or with Clear History.</li>
+    <li><strong>Device Passport:</strong> the device, purchase, price, seller, warranty, repairs, notes and receipts you add, kept until you delete them. Location and camera details are removed from the app's copy of a photo. PDFs are kept as they are.</li>
+    <li><strong>Settings:</strong> your alerts and other choices, any external drives you choose, the latest readings for the widgets, and when your subscription ends.</li>
+</ul>
+<p>The app doesn't send this information to us or anyone else, and it doesn't sync it between your devices. If you back up your device, for example with iCloud or Time Machine, the backup can include it. On iPhone, iPad and Apple Watch, it's deleted from the device when you delete the app. On a Mac, all of it can remain after you delete the app, including receipts, so delete what you don't want to keep in the app first.</p>
+
+<h3>Alerts, widgets and Siri</h3>
+<p>Alerts are off until you turn them on. They're created on your device, and on iPhone and iPad the system may start the app briefly in the background to check battery and storage. Widgets show your readings where anyone who can see your screen can read them. They also add battery levels to the battery log. If you ask Siri or use a shortcut, the app answers with your score, battery or free storage, and a shortcut you build can pass that on.</p>
+
+<h3>Reports you share</h3>
+<p>You can create a device report, a Used-Device Check report or a Device Passport as a PDF, or copy readings as text. This only happens when you ask, and it only goes where you choose to send it. Reports include your device's model, readings and test results, but not its name, your network addresses or your location. A serial number or IMEI appears in a Used-Device Check report only if you type it in. A Device Passport PDF includes what you entered and pictures of your receipts. The latest PDF stays in a temporary folder on your device until you create another or next start the app.</p>
+
+<h3>Network connections</h3>
+<ul>
+    <li><strong>Speed test and Connection Quality:</strong> when you start the test, the app downloads and uploads test data with Cloudflare (speed.cloudflare.com), about 56 MB per run. As with any internet connection, Cloudflare can see your IP address. No personal information is sent. See <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare's privacy policy</a>.</li>
+    <li><strong>Apple Watch connection check:</strong> while its Connectivity page is open, the watch app loads a small test page from apple.com every 30 seconds to check that it's online.</li>
 </ul>
 
-<h2>Reports you share</h2>
-<p>You can create a device report and share it. It's only created when you ask, and only goes where you choose to send it.</p>
+<h3>Subscriptions and Apple services</h3>
+<p>Purchases, free trials and renewals are handled by Apple through the App Store. We don't receive your name, Apple Account or payment details. The app only asks the App Store whether your subscription is active. You can manage or cancel it in your Apple Account settings. If you've chosen to share analytics with app developers, Apple may show us crash reports and usage figures for the app. If you test a beta version with TestFlight, Apple also shows us the feedback you send. See <a href="https://www.apple.com/legal/privacy/">Apple's privacy policy</a>.</p>
 
-<h2>Subscriptions</h2>
-<p>Purchases, free trials and renewals are handled by Apple through the App Store. We don't receive your name, Apple Account or payment details. The app only asks the App Store whether your subscription is active. You can manage or cancel it in your Apple Account settings. See <a href="https://www.apple.com/legal/privacy/">Apple's privacy policy</a>.</p>
+<h2 id="android">Android phones and tablets</h2>
+
+<h3>Tests and readings</h3>
+<p>Health checks, tests and readings are worked out on your device. Android asks for your permission when you start something that needs it, and you can turn each permission off at any time in Android Settings:</p>
+<ul>
+    <li><strong>Camera:</strong> shows a live preview to test your cameras. No photos or videos are taken or saved.</li>
+    <li><strong>Microphone:</strong> measures the sound level while the test is open. The sound isn't recorded, saved or sent.</li>
+    <li><strong>Location:</strong> tests GPS accuracy and, as Android requires, shows the name of your Wi-Fi network. Your location isn't stored or shared.</li>
+    <li><strong>Phone (Android 12 and older only):</strong> shows the type of mobile network when you ask for it. The app doesn't read your phone number, calls or messages.</li>
+    <li><strong>Notifications:</strong> asked for only when you turn on an alert or reminder.</li>
+    <li><strong>Fingerprint or face unlock:</strong> checks that it works. Android handles this; the app only learns the result of the check and never receives biometric data.</li>
+</ul>
+<p>The app also reads details that don't need your permission, such as your device's model, battery, memory, storage, mobile carrier, network addresses and whether a VPN is on, to show them to you. Your Wi-Fi name, network addresses, carrier and VPN status are never saved or put in a report. It doesn't read your contacts, serial number or IMEI, and it only sees photos or files that you choose to add as receipts.</p>
+
+<h3>What's saved on your device</h3>
+<ul>
+    <li><strong>Daily history:</strong> health score, storage, battery details and number of failed tests, for up to 365 days. Delete it with Clear History.</li>
+    <li><strong>Battery log:</strong> battery level, charging and the time of each reading, taken while the app is open. Readings older than 30 days are removed the next time the app saves one. Delete them sooner by clearing the app's storage in Android Settings.</li>
+    <li><strong>Battery health you enter:</strong> each value with its date, kept until you remove it in the app.</li>
+    <li><strong>Hardware test results:</strong> the latest result of each test, kept until you reset the Check-Up.</li>
+    <li><strong>Used-Device Check:</strong> your answers and when you gave them, kept until you delete the check. The IMEI is never saved.</li>
+    <li><strong>Charger and benchmark results:</strong> the last 100 charger results you save, with the names you give them, and your last five benchmark runs. Delete them on their pages.</li>
+    <li><strong>Speed tests:</strong> the results, time and connection type of your last five runs, without your network name or IP address. Delete them on the Speed Test page.</li>
+    <li><strong>Device Passport:</strong> the purchase date, warranty end, repairs, notes and receipts you add, kept until you delete them. Location data is removed from the app's copy of a photo. PDFs are kept as they are.</li>
+    <li><strong>Alerts:</strong> which alerts are on, and which were already shown and when. The app also remembers that you've seen its introduction.</li>
+</ul>
+<p>This information isn't included in Android backups or moved to a new device. Deleting the app deletes all of it.</p>
+
+<h3>Alerts and widget</h3>
+<p>If you turn on an alert or reminder, Android starts the app briefly in the background, about once an hour or less often, to check storage, battery and charging, when you last ran a hardware test and when your warranty ends. This happens on your device. Readings from these checks aren't saved. If you add the home screen widget, it shows your health score, battery and storage where anyone who can see your screen can read them.</p>
+
+<h3>Reports you share</h3>
+<p>You can create a Health Report or a Used-Device Check report as a PDF. It leaves your device only if you share or save it. It includes your device's maker and model, readings such as battery condition and temperature, and test results, but not your serial number, IMEI, IP address, Wi-Fi name, location or Device Passport. The temporary copy made for sharing is deleted when you next open the app, once it's an hour old.</p>
+
+<h3>Network connections</h3>
+<p>The app itself connects to the internet only when you start a speed test. It doesn't send your readings to us or anyone else.</p>
+<ul>
+    <li><strong>Speed test and Connection Quality:</strong> the app downloads and uploads test data with Cloudflare (speed.cloudflare.com), about 56 MB per run. As with any internet connection, Cloudflare can see your IP address. No personal information is sent. See <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare's privacy policy</a>.</li>
+</ul>
+<p>If you open a link, it opens in your browser, and the contact address opens your email app. If you copy something, such as an IP address, other apps may be able to read it from the clipboard. If you open a receipt, the app you choose can read that file.</p>
+
+<h3>Google services</h3>
+<p>Your device's own font service, usually part of Google Play services, may download current emoji for the app to display. If you've chosen to share usage and diagnostics with Google, Google may show us crash reports for the app. See <a href="https://policies.google.com/privacy">Google's privacy policy</a>.</p>
 
 <h2>Children</h2>
 <p>Tech Vitals doesn't collect personal information from anyone, including children.</p>
