@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tech Vitals for Android, Singh Compute Solutions</title>
+<meta name="claude:search" content="The Android page of Singh Compute Solutions, an app developer. Shows the Tech Vitals app on a Pixel phone and tablet: health score, hardware tests, used-device check, device passport, charger check and more, with the facts to know before it is released. Visitors can enlarge any picture. Mint green and blue colour fields with large rounded shapes, plus a dark green dark mode.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Tech Vitals for Android phones and tablets: a health score, hardware tests and help with buying a used device. In development.">
+<meta property="og:title" content="Tech Vitals for Android, Singh Compute Solutions">
+<meta property="og:description" content="Tech Vitals for Android phones and tablets: a health score, hardware tests and help with buying a used device. In development.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://singhcomputesolutions.github.io/android/">
+<meta property="og:image" content="https://singhcomputesolutions.github.io/img/share-home.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/icon.png">
+<script>
+{ // Light or dark: the visitor's choice first, then the page's host, then the device setting.
+  const root = document.documentElement, mq = matchMedia('(prefers-color-scheme: dark)');
+  let choice = null;
+  try { choice = localStorage.getItem('scs-theme'); } catch {}
+  const apply = () => {
+    const night = (choice || root.dataset.theme || (mq.matches ? 'dark' : 'light')) === 'dark';
+    root.classList.toggle('night', night);
+    document.dispatchEvent(new Event('themechange'));
+  };
+  window.flipTheme = () => {
+    choice = root.classList.contains('night') ? 'light' : 'dark';
+    try { localStorage.setItem('scs-theme', choice); } catch {}
+    apply();
+  };
+  mq.addEventListener('change', apply);
+  new MutationObserver(() => { choice = null; apply(); }).observe(root, { attributeFilter: ['data-theme'] });
+  apply();
+}
+</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400..700&display=swap">
+<style>
+:root{color-scheme:light;
+  --bg:#fff;--tile:#f5f5f7;--card:#fff;--ink:#1d1d1f;--soft:#6e6e73;--line:#d2d2d7;
+  --btn:#0071e3;--btn2:#0077ed;--link:#06c;--bar:rgba(251,251,253,.8);--pill:#e8e8ed}
+:root.night{color-scheme:dark;
+  --bg:#000;--tile:#161617;--card:#1d1d1f;--ink:#f5f5f7;--soft:#a1a1a6;--line:#424245;
+  --link:#2997ff;--bar:rgba(22,22,23,.8);--pill:#333336}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.47 -apple-system,BlinkMacSystemFont,Inter,system-ui,sans-serif;letter-spacing:-.016em;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,p,ul,figure{margin:0;padding:0}
+h1,h2,h3{font-weight:600;text-wrap:balance}
+h1{font-size:clamp(40px,6.4vw,80px);line-height:1.05;letter-spacing:-.03em}
+h2{font-size:clamp(34px,5vw,56px);line-height:1.07;letter-spacing:-.025em}
+h3{font-size:clamp(24px,2.7vw,32px);line-height:1.13;letter-spacing:-.02em}
+img{display:block;max-width:100%;height:auto}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+button{font:inherit;letter-spacing:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--btn);outline-offset:3px;border-radius:12px}
+.wrap{width:min(1200px,100% - 40px);margin-inline:auto}
+.big{font-size:clamp(19px,2.1vw,24px);line-height:1.38;color:var(--soft);text-wrap:pretty}
+.dk,.night .lt{display:none}.night .dk{display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 22px;border-radius:980px;background:var(--btn);color:#fff}
+.btn:hover{background:var(--btn2);text-decoration:none}
+.more{display:inline-flex;align-items:center;min-height:44px;color:var(--link);font-size:19px}
+.more:hover{text-decoration:underline}
+.more::after{content:"";width:.42em;height:.42em;margin:.1em 0 0 .4em;border:solid;border-width:2px 2px 0 0;transform:rotate(45deg)}
+.acts{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;justify-content:center}
+
+.top{position:sticky;top:0;z-index:9;background:var(--bar);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px)}
+.top .wrap{display:flex;align-items:center;gap:30px;height:52px;font-size:14px;letter-spacing:-.01em}
+.top a{display:flex;align-items:center;min-height:44px;color:var(--ink);opacity:.82}
+.top a:hover{opacity:1;text-decoration:none}
+.top .brand{margin-right:auto;font-size:17px;font-weight:600;opacity:1;white-space:nowrap}
+.top nav{display:flex;gap:30px}
+#theme{display:grid;place-items:center;width:44px;height:44px;margin-right:-12px}
+
+/* Device pictures are Apple's own product bezels with the app's screenshots inside, at full resolution.
+   Apple's rules: show them straight and whole, never overlapped, cropped, shadowed or animated. */
+.dev{display:block;width:100%;cursor:zoom-in}.dev img{width:100%}
+.dev:focus-visible{outline-offset:8px;border-radius:32px}
+.note{font-size:15px;color:var(--soft);text-align:center}
+
+.hero{padding-top:clamp(52px,7vw,92px);text-align:center}
+.hero h1{max-width:12.5em;margin-inline:auto}
+.hero .big{max-width:35em;margin:20px auto 22px}
+.line{display:grid;grid-template-columns:repeat(3,minmax(0,350px));gap:clamp(28px,5vw,72px);justify-content:center;width:min(1240px,100% - 40px);margin:clamp(40px,5vw,64px) auto 0}
+.line figcaption{margin-top:22px;font-size:19px;font-weight:600}
+.line figcaption span{display:block;margin-top:2px;font-size:17px;font-weight:400;color:var(--soft)}
+.hero .note{margin:34px 20px 0}
+
+section{padding-top:clamp(84px,11vw,150px)}
+.head{max-width:760px}
+.head img{width:76px;height:76px;margin-bottom:20px}
+.head .big{margin-top:16px}
+.look{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,350px) minmax(0,350px);gap:clamp(28px,4vw,60px);align-items:center;margin-top:44px;padding:64px clamp(24px,5vw,64px) 40px;border-radius:28px;background:var(--tile)}
+.look>div:first-child h3{font-size:clamp(30px,3.2vw,40px);line-height:1.12}.look+.look{margin-top:20px}.look+.bento{margin-top:20px}
+.look>div:first-child p{margin-top:14px;font-size:19px;color:var(--soft)}
+.show{display:grid;justify-items:center;gap:10px;align-self:start;width:100%}
+.phone{position:relative;width:100%}
+.scr{position:absolute;left:4.043%;top:1.588%;width:91.991%;height:96.824%;border-radius:15.5%/7.13%;overflow:hidden;pointer-events:none}
+.scr .on{pointer-events:auto}
+.grid{position:absolute;inset:0;z-index:2;display:none;grid-template:repeat(12,1fr)/repeat(6,1fr);touch-action:none;cursor:crosshair;user-select:none;-webkit-user-select:none}
+.grid.on{display:grid}
+.grid i{background:#e8e8ed;border:1px solid #c7c7cc}
+.night .grid i{background:#2c2c2e;border-color:#48484a}
+.night .grid i.off{background:#30d158}
+.grid i.off{background:#30d158;opacity:0;transition:opacity .4s .12s,background-color .08s}
+#hint{min-height:1.47em;color:var(--soft)}
+
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px;margin-top:20px}
+.bento>div{display:flex;flex-direction:column;grid-column:span 3;border-radius:28px;background:var(--tile);overflow:hidden;padding:44px 40px 0;container-type:inline-size}
+.bento p{margin-top:10px;color:var(--soft);font-size:19px;line-height:1.42;max-width:28em}
+.bento .wide{grid-column:1/-1;text-align:center;align-items:center;padding-top:60px}
+.bento .wide{padding:64px 24px 60px}
+.wide .dev{margin-top:40px}
+.bento .full{grid-column:1/-1;align-items:center;text-align:center;padding-block:60px}
+.full>.dev{max-width:1040px;margin-top:40px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,261px));justify-content:center;gap:clamp(24px,7vw,96px);width:100%;margin-top:44px}
+.bento .third{grid-column:span 3;padding-bottom:40px}
+.third svg{height:64px;margin-bottom:26px}
+.third svg{width:64px;fill:none;stroke:var(--link);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.third h3{font-size:24px}.third p{font-size:17px}
+
+.jobs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:44px}
+.jobs>div{padding:32px 28px 36px;border-radius:28px;background:var(--tile)}
+.jobs svg{display:block;width:48px;height:48px;margin-bottom:44px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.jobs h3{font-size:22px;line-height:1.2}
+.jobs p{margin-top:10px;color:var(--soft)}
+
+.contact{margin-top:clamp(84px,11vw,150px);padding-block:clamp(72px,9vw,120px);background:var(--tile);text-align:center}
+.addr{margin-block:18px 26px;font-size:clamp(21px,3.2vw,32px);letter-spacing:-.02em;color:var(--soft);overflow-wrap:anywhere}
+.ask{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:64px;padding-top:32px;border-top:1px solid var(--line);list-style:none;text-align:left}
+.ask b{display:block;font-weight:600}.ask li{color:var(--soft)}
+footer{background:var(--tile);color:var(--soft);font-size:13px;line-height:1.45;letter-spacing:-.005em}
+footer .wrap{padding-block:18px 26px;border-top:1px solid var(--line)}
+footer div div{display:flex;flex-wrap:wrap;gap:0 24px;justify-content:space-between;align-items:center;margin-top:8px}
+footer a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink)}
+
+@media(min-width:761px) and (max-width:1100px){.look{grid-template-columns:repeat(2,minmax(0,340px));justify-content:center}.look>div:first-child{grid-column:1/-1;text-align:center}}
+@media(max-width:1000px){.jobs{grid-template-columns:repeat(2,minmax(0,1fr))}.jobs svg{margin-bottom:28px}}
+@media(max-width:760px){
+  .top .wrap{flex-wrap:wrap;height:auto;gap:0 12px;padding-top:4px}
+  .top nav{order:3;width:100%;gap:26px;margin-top:-6px}
+  .line{display:flex;justify-content:flex-start;gap:28px;width:100%;padding-inline:calc(50% - min(39vw,150px));overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+  .line::-webkit-scrollbar{display:none}
+  .line figure{flex:0 0 min(78vw,300px);scroll-snap-align:center}
+  .trio{grid-template-columns:minmax(0,230px);gap:44px}
+  .look{grid-template-columns:minmax(0,1fr);justify-items:center;padding:40px 24px;gap:44px}
+  .look>div:first-child{text-align:center}.look+.look{margin-top:14px}.show{width:min(100%,320px)}
+  .bento>div,.bento .third{grid-column:1/-1;padding-inline:26px}.bento .wide,.bento .full{padding-inline:12px}
+  .ask{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:520px){.jobs{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.grid i.off{transition:none}}
+dialog{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--bg);color:var(--ink)}
+dialog>div{height:100%;overflow:auto;display:grid}
+dialog img{max-width:none;margin:auto;padding:24px;cursor:zoom-out}
+dialog button{position:fixed;top:14px;right:22px;z-index:2;min-height:44px;padding:0 22px;border-radius:980px;background:var(--btn);color:#fff}
+.top a[aria-current]{opacity:1;font-weight:600}
+
+:root{--bg:#f5fbf6;--tile:#e7f2ea;--ink:#101f18;--soft:#40524a;--line:#bccac1;--btn:#006c4c;--btn2:#00513a;--on:#fff;--link:#006c4c;--bar:rgba(245,251,246,.86);--c1:#b9f0d5;--c2:#cdeaf6;--c3:#dfe9a9}
+:root.night{--bg:#0c1511;--tile:#18231e;--ink:#dfe9e2;--soft:#b0c2b8;--line:#3b4a42;--btn:#7fdcb4;--btn2:#9bf0cb;--on:#003827;--link:#7fdcb4;--bar:rgba(12,21,17,.86);--c1:#0d4f39;--c2:#1a4857;--c3:#444c14}
+body{font-family:"Google Sans Flex",Roboto,system-ui,sans-serif;letter-spacing:0}
+h1,h2,h3{letter-spacing:-.018em}h1{font-size:clamp(40px,5.600vw,72px);letter-spacing:-.028em}
+.btn{border-radius:16px;min-height:56px;padding-inline:28px;font-weight:600;color:var(--on)}dialog button{color:var(--on);border-radius:16px}
+.hi{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,3.500vw,48px);align-items:center;margin-top:20px;padding:clamp(40px,5vw,72px);border-radius:56px;background:var(--c1)}
+.hi h1{font-size:clamp(38px,4.100vw,60px)}
+.hi .big{margin:20px 0 28px;color:inherit}.hi .acts{justify-content:flex-start}
+.hi .state{margin-top:22px;font-size:16px}
+.pane{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) minmax(0,1.100fr);gap:clamp(28px,4vw,60px);align-items:center;margin-top:20px;padding:clamp(40px,5vw,64px);border-radius:56px;background:var(--tile)}
+.pane.b{background:var(--c2);grid-template-columns:minmax(0,1.100fr) repeat(2,minmax(0,1fr))}.pane.b>.say{order:-1}
+.say p{margin-top:14px;font-size:19px}.say h2{font-size:clamp(30px,3.400vw,44px);line-height:1.1}
+.pane:not(.b) .say p{color:var(--soft)}
+section{padding-top:clamp(64px,8vw,110px)}
+.tab{text-align:center}.tab .big{max-width:34em;margin:16px auto 40px}.tab .dev{max-width:1100px;margin-inline:auto}
+.bits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:40px}
+.bits>div{padding:30px 30px 34px;border-radius:20px;background:var(--tile)}
+.bits>div:first-child{border-top-left-radius:56px}.bits>div:nth-child(3){border-top-right-radius:56px}.bits>div:nth-child(4){border-bottom-left-radius:56px}.bits>div:last-child{border-bottom-right-radius:56px}
+.bits svg{display:block;width:60px;height:60px;padding:16px;border-radius:22px;background:var(--c1);fill:currentColor}
+.bits>div:nth-child(3n+2) svg{background:var(--c2);border-radius:50%}.bits>div:nth-child(3n) svg{background:var(--c3);border-radius:22px 50% 50% 50%}
+.bits h3{margin-top:22px;font-size:23px}.bits p{margin-top:8px;color:var(--soft)}
+.know{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.700fr);gap:32px clamp(32px,6vw,90px)}
+.know dl{margin:0}.know dl div{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:4px 24px;padding:18px 0;border-top:1px solid var(--line)}
+.know dt{font-weight:600}.know dd{margin:0;color:var(--soft)}
+.next{margin-top:clamp(64px,8vw,110px);padding-block:clamp(56px,7vw,90px);background:var(--c1);text-align:center}.next .acts{margin-top:26px}.next .more{color:inherit}
+footer .wrap{border-top:0}
+@media(max-width:1000px){.hi,.pane,.pane.b{grid-template-columns:repeat(2,minmax(0,1fr))}.hi>.say,.pane>.say{grid-column:1/-1;order:-1}.know{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.bits{grid-template-columns:repeat(2,minmax(0,1fr))}.bits>div{border-radius:20px!important}}
+@media(max-width:600px){.hi,.pane,.pane.b{grid-template-columns:minmax(0,1fr);justify-items:center;padding:40px 24px;border-radius:44px}.hi .dev,.pane .dev{max-width:310px}.bits{grid-template-columns:minmax(0,1fr)}.know dl div{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body id="top">
+<header class="top"><div class="wrap">
+  <a class="brand" href="../">Singh Compute Solutions</a>
+  <nav aria-label="Main"><a href="../apple/">Apple</a><a href="../android/" aria-current="page">Android</a><a href="../#support">Support</a><a href="../#contact">Contact</a></nav>
+  <button id="theme" type="button" aria-label="Switch to dark mode">
+    <svg class="lt" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.500 10.500z"/></svg>
+    <svg class="dk" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.500"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.400 1.400M17.600 17.600 19 19M5 19l1.400-1.400M17.600 6.400 19 5"/></svg>
+  </button>
+</div></header>
+
+<main>
+<div class="wrap hi">
+  <div class="say"><h1>Tech Vitals for Android™</h1>
+    <p class="big">It scores the health of your phone or tablet, explains the numbers, and tells you what to do next.</p>
+    <div class="acts"><a class="btn" href="#features">See what it does</a></div>
+    <p class="state">In development, coming to Google Play. Screens are shown with sample data.</p></div>
+  <button class="dev" type="button" aria-label="Enlarge: Overview with the health score in Tech Vitals on an Android phone"><img class="lt" loading="lazy" src="../img/android-phone-overview-light.webp" width="1410" height="2968" alt="Overview with the health score in Tech Vitals on an Android phone"><img class="dk" loading="lazy" src="../img/android-phone-overview-dark.webp" width="1410" height="2968" alt="Overview with the health score in Tech Vitals on an Android phone"></button>
+  <button class="dev" type="button" aria-label="Enlarge: Battery screen in Tech Vitals on an Android phone"><img class="lt" loading="lazy" src="../img/android-phone-battery-light.webp" width="1410" height="2968" alt="Battery screen in Tech Vitals on an Android phone"><img class="dk" loading="lazy" src="../img/android-phone-battery-dark.webp" width="1410" height="2968" alt="Battery screen in Tech Vitals on an Android phone"></button>
+</div>
+
+<div class="wrap pane" id="features">
+  <button class="dev" type="button" aria-label="Enlarge: Check-Up with the hardware tests in Tech Vitals on an Android phone"><img class="lt" loading="lazy" src="../img/android-phone-check-up-light.webp" width="1410" height="2968" alt="Check-Up with the hardware tests in Tech Vitals on an Android phone"><img class="dk" loading="lazy" src="../img/android-phone-check-up-dark.webp" width="1410" height="2968" alt="Check-Up with the hardware tests in Tech Vitals on an Android phone"></button>
+  <button class="dev" type="button" aria-label="Enlarge: Speed test with the connection rating in Tech Vitals on an Android phone"><img class="lt" loading="lazy" src="../img/android-phone-speed-test-light.webp" width="1410" height="2968" alt="Speed test with the connection rating in Tech Vitals on an Android phone"><img class="dk" loading="lazy" src="../img/android-phone-speed-test-dark.webp" width="1410" height="2968" alt="Speed test with the connection rating in Tech Vitals on an Android phone"></button>
+  <div class="say"><h2>Test the hardware yourself</h2><p>Up to 13 tests, from the touch screen and speakers to the cameras and GPS.</p><p>The speed test also estimates how well your connection suits video calls, streaming and games.</p></div>
+</div>
+
+<div class="wrap pane b">
+  <button class="dev" type="button" aria-label="Enlarge: A step of the Used-Device Check in Tech Vitals on an Android phone"><img class="lt" loading="lazy" src="../img/android-phone-used-device-check-light.webp" width="1410" height="2968" alt="A step of the Used-Device Check in Tech Vitals on an Android phone"><img class="dk" loading="lazy" src="../img/android-phone-used-device-check-dark.webp" width="1410" height="2968" alt="A step of the Used-Device Check in Tech Vitals on an Android phone"></button>
+  <button class="dev" type="button" aria-label="Enlarge: Device Passport in Tech Vitals on an Android phone"><img class="lt" loading="lazy" src="../img/android-phone-device-passport-light.webp" width="1410" height="2968" alt="Device Passport in Tech Vitals on an Android phone"><img class="dk" loading="lazy" src="../img/android-phone-device-passport-dark.webp" width="1410" height="2968" alt="Device Passport in Tech Vitals on an Android phone"></button>
+  <div class="say"><h2>Buy or sell with confidence</h2><p>The Used-Device Check goes through a second-hand device step by step, and tells you where to look.</p><p>The Device Passport keeps the purchase date, warranty end, repairs, receipts and notes together.</p></div>
+</div>
+
+<section class="tab"><div class="wrap"><h2>Room to work on a tablet</h2><p class="big">The layout adapts to the larger screen, upright or sideways.</p>
+  <button class="dev" type="button" aria-label="Enlarge: Overview in Tech Vitals on an Android tablet"><img class="lt" loading="lazy" src="../img/android-tablet-overview-light.webp" width="2798" height="1837" alt="Overview in Tech Vitals on an Android tablet"><img class="dk" loading="lazy" src="../img/android-tablet-overview-dark.webp" width="2798" height="1837" alt="Overview in Tech Vitals on an Android tablet"></button>
+</div></section>
+
+<section><div class="wrap"><h2>More in the app</h2>
+  <div class="bits">
+    <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 5 14h6l-1 8 9-13h-6z"/></svg><h3>Charger Check</h3><p>Compares your chargers and cables by how much power reaches the battery.</p></div>
+    <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a2.300 2.300 0 0 0 2.300-2h-4.600A2.300 2.300 0 0 0 12 22zm7-5v-6a7 7 0 0 0-5.500-6.800V3.500a1.500 1.500 0 0 0-3 0v.7A7 7 0 0 0 5 11v6l-2 1.500V19h18v-.5z"/></svg><h3>Alerts</h3><p>Reminders when storage fills up, the battery is hot or low, or a warranty is about to end. You choose which to turn on.</p></div>
+    <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm7 2v5h5zM8 12v1.800h8V12zm0 4v1.800h8V16z"/></svg><h3>Health Report</h3><p>What the app finds, in a PDF you can save or share.</p></div>
+    <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h8v8H3zm10 0h8v8h-8zM3 13h18v8H3z"/></svg><h3>Home screen widget</h3><p>Your health score without opening the app.</p></div>
+    <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM6.300 4.900 5 3.500a12 12 0 0 0 0 17l1.300-1.400a10 10 0 0 1 0-14.200zm11.400 0a10 10 0 0 1 0 14.200l1.300 1.400a12 12 0 0 0 0-17z"/></svg><h3>Sensors and accessories</h3><p>Shows the sensors in your device and many of the accessories connected to it.</p></div>
+    <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a10 10 0 0 0-8.700 15h17.400A10 10 0 0 0 12 4zm1.600 11.400a2 2 0 0 1-2.900-2.900L17 9z"/></svg><h3>Benchmark</h3><p>Measures the processor’s speed and keeps your last five runs to compare.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap know"><h2>Good to know</h2>
+  <dl>
+    <div><dt>Release</dt><dd>The app isn’t on Google Play yet. This page will link to it once it is.</dd></div>
+    <div><dt>Works with</dt><dd>Phones and tablets with Android 10 or later.</dd></div>
+    <div><dt>Languages</dt><dd>English, German and Hindi. The Learn articles are in English.</dd></div>
+    <div><dt>Battery details</dt><dd>Android doesn’t tell apps the battery’s capacity, so you add it yourself. Some other details appear only when your device reports them.</dd></div>
+    <div><dt>Privacy</dt><dd>No account, no ads and no tracking. The details are in the <a href="https://singhcomputesolutions.github.io/tech-vitals/privacy-policy.html#android">privacy policy</a>.</dd></div>
+  </dl>
+</div></section>
+<div class="next"><div class="wrap"><h2>Have an Android app in mind?</h2><div class="acts"><a class="btn" href="../#contact">Tell me about your app</a><a class="more" href="../apple/">See the Apple version</a></div></div></div>
+</main>
+<footer><div class="wrap">
+  <p>Android, Google Play and Pixel are trademarks of Google LLC. Apple is a trademark of Apple Inc., registered in the U.S. and other countries. Singh Compute Solutions is an independent developer and is not affiliated with Google. App screens show sample data.</p>
+  <div><span>Singh Compute Solutions</span><a href="https://singhcomputesolutions.github.io/tech-vitals/">Tech Vitals support</a><a href="https://singhcomputesolutions.github.io/tech-vitals/privacy-policy.html">Privacy policy</a><a href="mailto:singhsubham599@icloud.com">singhsubham599@icloud.com</a></div>
+</div></footer>
+
+<dialog id="big" aria-label="Full-size picture"><div><img alt=""></div><button type="button">Close</button></dialog>
+
+<script>
+{
+  const $ = id => document.getElementById(id), root = document.documentElement;
+
+  // Theme switch
+  const label = () => $('theme').setAttribute('aria-label', `Switch to ${root.classList.contains('night') ? 'light' : 'dark'} mode`);
+  // Each device has a light and a dark screenshot. Load the other set just before switching, so no screen goes blank.
+  const ready = () => {
+    const other = root.classList.contains('night') ? '.lt' : '.dk';
+    return Promise.all([...document.querySelectorAll('.dev ' + other)].map(i => {
+      const box = i.parentElement.getBoundingClientRect(), near = box.bottom > 0 && box.top < innerHeight;
+      if (near) i.loading = 'eager';
+      return near && i.decode().catch(() => {});
+    }));
+  };
+  for (const e of ['pointerenter', 'focus']) $('theme').addEventListener(e, ready);
+  $('theme').addEventListener('click', async () => {
+    await Promise.race([ready(), new Promise(f => setTimeout(f, 1500))]);
+    flipTheme();
+  });
+  document.addEventListener('themechange', label);
+  label();
+
+  // Enlarge a device picture to its full size, starting at the middle
+  const big = $('big'), pane = big.firstElementChild, full = pane.firstElementChild;
+  document.querySelectorAll('.dev').forEach(b => b.addEventListener('click', () => {
+    const i = [...b.children].find(x => x.offsetWidth);
+    full.src = i.src; full.alt = i.alt;
+    const w = i.getAttribute('width'), k = w > 600 ? 2 : 1; // Large pictures are double density
+    full.width = w / k; full.height = i.getAttribute('height') / k;
+    big.showModal();
+    pane.scrollTo((pane.scrollWidth - pane.clientWidth) / 2, 0);
+  }));
+  big.addEventListener('click', () => big.close());
+
+}
+</script>
+</body>
+</html>

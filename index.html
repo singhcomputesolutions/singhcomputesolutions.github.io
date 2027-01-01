@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <title>Singh Compute Solutions</title>
-<meta name="claude:search" content="A one-page portfolio site for Singh Compute Solutions, an app developer for Apple devices. Opens on three large phone screens of the Tech Vitals app, then shows it on a laptop, watch and tablet. Visitors can enlarge any device picture, try a swipeable touch screen test, see the services on offer and get an email contact. Clean product-page look with large centred type, white and pale grey tiles and blue buttons, plus a black dark mode.">
+<meta name="claude:search" content="Home page of Singh Compute Solutions, an app developer for Apple and Android devices. Says who it is and what it does, then shows the Tech Vitals app twice, side by side: on an iPhone in a grey Apple-style panel and on an Android phone in a mint green panel. Each panel opens its own page. Support links and the email contact are below. White with a black dark mode.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Singh Compute Solutions designs and builds apps for iPhone, iPad, Apple Watch and Mac. See the work and get in touch.">
-<meta property="og:title" content="Singh Compute Solutions, apps for the Apple ecosystem">
-<meta property="og:description" content="Apps for iPhone, iPad, Apple Watch and Mac. See the work and get in touch.">
+<meta name="description" content="Singh Compute Solutions designs and builds apps for Apple and Android devices. See the work, find support and get in touch.">
+<meta property="og:title" content="Singh Compute Solutions">
+<meta property="og:description" content="Singh Compute Solutions designs and builds apps for Apple and Android devices. See the work, find support and get in touch.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://singhcomputesolutions.github.io/">
-<meta property="og:image" content="https://singhcomputesolutions.github.io/img/share.jpg">
+<meta property="og:image" content="https://singhcomputesolutions.github.io/img/share-home.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/icon.png">
 <script>
@@ -33,7 +33,7 @@
   apply();
 }
 </script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400..700&family=Inter:wght@400;500;600;700&display=swap">
 <style>
 :root{color-scheme:light;
   --bg:#fff;--tile:#f5f5f7;--card:#fff;--ink:#1d1d1f;--soft:#6e6e73;--line:#d2d2d7;
@@ -42,7 +42,7 @@
   --bg:#000;--tile:#161617;--card:#1d1d1f;--ink:#f5f5f7;--soft:#a1a1a6;--line:#424245;
   --link:#2997ff;--bar:rgba(22,22,23,.8);--pill:#333336}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.47 -apple-system,BlinkMacSystemFont,Inter,system-ui,sans-serif;letter-spacing:-.016em;-webkit-font-smoothing:antialiased;overflow-x:clip}
 h1,h2,h3,p,ul,figure{margin:0;padding:0}
 h1,h2,h3{font-weight:600;text-wrap:balance}
@@ -136,7 +136,8 @@ footer a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink)
 @media(min-width:761px) and (max-width:1100px){.look{grid-template-columns:repeat(2,minmax(0,340px));justify-content:center}.look>div:first-child{grid-column:1/-1;text-align:center}}
 @media(max-width:1000px){.jobs{grid-template-columns:repeat(2,minmax(0,1fr))}.jobs svg{margin-bottom:28px}}
 @media(max-width:760px){
-  .top nav a:not(:last-child){display:none}.top .wrap{gap:12px}
+  .top .wrap{flex-wrap:wrap;height:auto;gap:0 12px;padding-top:4px}
+  .top nav{order:3;width:100%;gap:26px;margin-top:-6px}
   .line{display:flex;justify-content:flex-start;gap:28px;width:100%;padding-inline:calc(50% - min(39vw,150px));overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
   .line::-webkit-scrollbar{display:none}
   .line figure{flex:0 0 min(78vw,300px);scroll-snap-align:center}
@@ -152,12 +153,33 @@ dialog{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding
 dialog>div{height:100%;overflow:auto;display:grid}
 dialog img{max-width:none;margin:auto;padding:24px;cursor:zoom-out}
 dialog button{position:fixed;top:14px;right:22px;z-index:2;min-height:44px;padding:0 22px;border-radius:980px;background:var(--btn);color:#fff}
+.top a[aria-current]{opacity:1;font-weight:600}
+
+.hero{padding-top:clamp(56px,8vw,112px)}.hero h1{max-width:11em}.hero .big{max-width:33em}
+.does{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px clamp(28px,5vw,72px);margin-top:clamp(56px,7vw,96px)}
+.does h2{font-size:22px;line-height:1.25;letter-spacing:-.015em}.does p{margin-top:8px;color:var(--soft)}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;padding-top:clamp(64px,8vw,104px)}
+.pair section{display:flex;flex-direction:column;align-items:center;text-align:center;padding:60px clamp(20px,4vw,56px) 56px}
+.pair p{max-width:25em;margin-top:14px;font-size:19px;color:var(--soft)}
+.pair .acts{margin:24px 0 44px}.pair .dev{width:min(100%,340px);margin-top:auto}
+.pair .state{margin-top:16px;font-size:15px}
+.ap{border-radius:28px;background:var(--tile)}
+.an{--soft:#3d4f46;--gb:#006c4c;border-radius:56px;background:#d3f0e0;color:#0b1f17;font-family:"Google Sans Flex",Roboto,system-ui,sans-serif;letter-spacing:0}
+.an h2{font-weight:600;letter-spacing:-.02em}
+.an .btn{background:var(--gb);border-radius:16px;min-height:48px}.an .btn:hover{background:#00513a}
+.night .an{--soft:#b3ccbf;--gb:#7fdcb4;background:#12362a;color:#dff5e9}.night .an .btn{color:#003827}.night .an .btn:hover{background:#9bf0cb}
+.help{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:32px clamp(32px,6vw,90px)}
+.help .big{margin-top:14px}
+.help ul{list-style:none;margin:0;padding:0}.help li{padding:22px 0;border-top:1px solid var(--line)}.help li:last-child{border-bottom:1px solid var(--line)}
+.help a{font-size:21px;font-weight:600}.help li p{margin-top:4px;color:var(--soft)}
+@media(max-width:900px){.does,.help{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.pair{grid-template-columns:minmax(0,1fr)}.pair section{padding-block:48px 40px}.an{border-radius:44px}.does{gap:26px}}
 </style>
 </head>
 <body id="top">
 <header class="top"><div class="wrap">
   <a class="brand" href="#top">Singh Compute Solutions</a>
-  <nav aria-label="Main"><a href="#work">Tech Vitals</a><a href="#services">Services</a><a href="#contact">Contact</a></nav>
+  <nav aria-label="Main"><a href="apple/">Apple</a><a href="android/">Android</a><a href="#support">Support</a><a href="#contact">Contact</a></nav>
   <button id="theme" type="button" aria-label="Switch to dark mode">
     <svg class="lt" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.500 10.500z"/></svg>
     <svg class="dk" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.500"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.400 1.400M17.600 17.600 19 19M5 19l1.400-1.400M17.600 6.400 19 5"/></svg>
@@ -165,61 +187,38 @@ dialog button{position:fixed;top:14px;right:22px;z-index:2;min-height:44px;paddi
 </div></header>
 
 <main>
-<div class="hero">
-  <div class="wrap">
-    <h1>I design and build apps for the Apple ecosystem</h1>
-    <p class="big">Singh Compute Solutions makes apps for iPhone, iPad, Apple Watch and Mac. Some are my own, and some are for clients.</p>
-    <div class="acts"><a class="btn" href="#contact">Tell me about your app</a><a class="more" href="#work">See my work</a></div>
-  </div>
-  <div class="line" id="line" tabindex="0" role="group" aria-label="Three screens of Tech Vitals on iPhone">
-    <figure><button class="dev" type="button" aria-label="Enlarge: Battery screen in Tech Vitals on iPhone"><img class="lt" loading="lazy" src="img/iphone-battery-light.webp" width="1311" height="2708" alt="Battery screen in Tech Vitals on iPhone"><img class="dk" loading="lazy" src="img/iphone-battery-dark.webp" width="1311" height="2708" alt="Battery screen in Tech Vitals on iPhone"></button><figcaption>Battery<span>What its numbers mean, in plain words</span></figcaption></figure>
-    <figure><button class="dev" type="button" aria-label="Enlarge: Overview with the health score in Tech Vitals on iPhone"><img class="lt" loading="lazy" src="img/iphone-overview-light.webp" width="1311" height="2708" alt="Overview with the health score in Tech Vitals on iPhone"><img class="dk" loading="lazy" src="img/iphone-overview-dark.webp" width="1311" height="2708" alt="Overview with the health score in Tech Vitals on iPhone"></button><figcaption>Overview<span>One health score, and the next thing to do</span></figcaption></figure>
-    <figure><button class="dev" type="button" aria-label="Enlarge: Learn screen in Tech Vitals on iPhone"><img class="lt" loading="lazy" src="img/iphone-learn-light.webp" width="1311" height="2708" alt="Learn screen in Tech Vitals on iPhone"><img class="dk" loading="lazy" src="img/iphone-learn-dark.webp" width="1311" height="2708" alt="Learn screen in Tech Vitals on iPhone"></button><figcaption>Learn<span>Plain answers to common problems</span></figcaption></figure>
-  </div>
-  <p class="note">Tech Vitals, my own app. Select any device to enlarge it.</p>
+<div class="hero"><div class="wrap">
+  <h1>I design and build apps for Apple and Android™ devices</h1>
+  <p class="big">Singh Compute Solutions is an independent app developer. Some of the apps are my own, and some are for clients.</p>
+  <div class="acts"><a class="btn" href="#contact">Tell me about your app</a><a class="more" href="#work">See my work</a></div>
+</div></div>
+
+<div class="wrap does">
+  <div><h2>New apps</h2><p>I plan the screens, design them, build the app and test it on the devices it’s made for.</p></div>
+  <div><h2>Apps you already have</h2><p>I bring them to another device, such as a tablet, a watch or a computer, or add what’s missing.</p></div>
+  <div><h2>At home on each system</h2><p>Apple apps in SwiftUI, Android apps in Kotlin. Each one follows the habits of its own platform.</p></div>
 </div>
 
-<section id="work"><div class="wrap">
-  <div class="head"><img src="img/icon.png" width="76" height="76" alt="">
-    <h2>Tech Vitals</h2>
-    <p class="big">My own app. It scores the health of your device, tells you what to do next, and helps you check a used one before you buy.</p>
-  </div>
-  <div class="look">
-    <div><h3>Test the hardware yourself</h3><p>Up to 13 tests on iPhone, from the touch screen and speakers to the cameras and GPS. Run them one by one, or all in a row.</p><p>The speed test also estimates how well your connection suits video calls, streaming and games.</p></div>
-    <div class="show">
-      <div class="phone"><button class="dev" type="button" aria-label="Enlarge: Check-Up with the hardware tests in Tech Vitals on iPhone"><img class="lt" loading="lazy" src="img/iphone-check-up-light.webp" width="1311" height="2708" alt="Check-Up with the hardware tests in Tech Vitals on iPhone"><img class="dk" loading="lazy" src="img/iphone-check-up-dark.webp" width="1311" height="2708" alt="Check-Up with the hardware tests in Tech Vitals on iPhone"></button><div class="scr"><div class="grid" id="grid" aria-hidden="true"></div></div></div>
-      <button class="more" id="test" type="button">Try its touch screen test</button>
-      <p id="hint" role="status"></p>
-    </div>
-    <div class="show"><button class="dev" type="button" aria-label="Enlarge: Connection quality for calls, streaming and games in Tech Vitals on iPhone"><img class="lt" loading="lazy" src="img/iphone-connection-quality-light.webp" width="1311" height="2708" alt="Connection quality for calls, streaming and games in Tech Vitals on iPhone"><img class="dk" loading="lazy" src="img/iphone-connection-quality-dark.webp" width="1311" height="2708" alt="Connection quality for calls, streaming and games in Tech Vitals on iPhone"></button></div>
-  </div>
-  <div class="look">
-    <div><h3>Buy or sell with confidence</h3><p>The Used-Device Check goes through a second-hand device step by step, and tells you where to look.</p><p>The Device Passport keeps purchase details, warranty dates, repairs and receipts together.</p></div>
-    <div class="show"><button class="dev" type="button" aria-label="Enlarge: A step of the Used-Device Check in Tech Vitals on iPhone"><img class="lt" loading="lazy" src="img/iphone-used-device-check-light.webp" width="1311" height="2708" alt="A step of the Used-Device Check in Tech Vitals on iPhone"><img class="dk" loading="lazy" src="img/iphone-used-device-check-dark.webp" width="1311" height="2708" alt="A step of the Used-Device Check in Tech Vitals on iPhone"></button></div>
-    <div class="show"><button class="dev" type="button" aria-label="Enlarge: Device Passport in Tech Vitals on iPhone"><img class="lt" loading="lazy" src="img/iphone-device-passport-light.webp" width="1311" height="2708" alt="Device Passport in Tech Vitals on iPhone"><img class="dk" loading="lazy" src="img/iphone-device-passport-dark.webp" width="1311" height="2708" alt="Device Passport in Tech Vitals on iPhone"></button></div>
-  </div>
-  <div class="bento">
-    <div class="wide"><h3>Live readings on the Mac</h3><p>Processor, memory and network in one window, and in the menu bar while the app is running. On a MacBook it also shows the battery’s capacity and cycle count.</p>
-      <button class="dev" type="button" aria-label="Enlarge: Performance screen with the sidebar in Tech Vitals on MacBook Pro"><img class="lt" loading="lazy" src="img/mac-performance-light.webp" width="3805" height="2297" alt="Performance screen with the sidebar in Tech Vitals on MacBook Pro"><img class="dk" loading="lazy" src="img/mac-performance-dark.webp" width="3805" height="2297" alt="Performance screen with the sidebar in Tech Vitals on MacBook Pro"></button></div>
-    <div class="full"><h3>Its own Apple Watch app</h3><p>A health score, battery, storage and three hardware tests for the watch itself.</p>
-      <div class="trio"><button class="dev" type="button" aria-label="Enlarge: Battery level on Apple Watch"><img loading="lazy" src="img/watch-battery.webp" width="521" height="849" alt="Battery level on Apple Watch"></button><button class="dev" type="button" aria-label="Enlarge: Health score on Apple Watch"><img loading="lazy" src="img/watch-health-score.webp" width="521" height="849" alt="Health score on Apple Watch"></button><button class="dev" type="button" aria-label="Enlarge: Speaker, haptics and screen tests on Apple Watch"><img loading="lazy" src="img/watch-hardware-tests.webp" width="521" height="849" alt="Speaker, haptics and screen tests on Apple Watch"></button></div></div>
-    <div class="full"><h3>Laid out for iPad</h3><p>A sidebar keeps every screen one tap away.</p>
-      <button class="dev" type="button" aria-label="Enlarge: Overview with the sidebar in Tech Vitals on iPad Pro"><img class="lt" loading="lazy" src="img/ipad-overview-light.webp" width="2936" height="2249" alt="Overview with the sidebar in Tech Vitals on iPad Pro"><img class="dk" loading="lazy" src="img/ipad-overview-dark.webp" width="2936" height="2249" alt="Overview with the sidebar in Tech Vitals on iPad Pro"></button></div>
-    <div class="third"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M36 5 14 36h17l-3 23 22-31H33z"/></svg><h3>Find the faster charger</h3><p>Charger Check compares your chargers and cables by how quickly they fill the battery.</p></div>
-    <div class="third"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M12 46c5-5 6-10 6-20a14 14 0 0 1 28 0c0 10 1 15 6 20zM26 54a6 6 0 0 0 12 0"/></svg><h3>Know before it matters</h3><p>Alerts for low storage, battery level and the end of a warranty.</p></div>
-    <div class="third"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="5" y="5" width="24" height="24" rx="7"/><rect x="35" y="5" width="24" height="24" rx="7"/><rect x="5" y="35" width="54" height="24" rx="7"/></svg><h3>Useful without opening it</h3><p>Widgets for your health score and performance.</p></div>
-    <div class="third"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 5h24l14 14v40H14zM38 5v14h14M23 33h20M23 41h20M23 49h12"/></svg><h3>A report to hand over</h3><p>What it finds goes into a PDF you can save, share or print.</p></div>
-  </div>
-</div></section>
+<div class="wrap pair" id="work">
+  <section class="ap" aria-labelledby="h-ap"><h2 id="h-ap">Apple ecosystem</h2>
+    <p>Tech Vitals, my own app, checks the health of an iPhone, iPad, Mac or Apple Watch.</p>
+    <div class="acts"><a class="btn" href="apple/">See it on Apple devices</a></div>
+    <button class="dev" type="button" aria-label="Enlarge: Overview with the health score in Tech Vitals on iPhone"><img class="lt" loading="lazy" src="img/iphone-overview-light.webp" width="1311" height="2708" alt="Overview with the health score in Tech Vitals on iPhone"><img class="dk" loading="lazy" src="img/iphone-overview-dark.webp" width="1311" height="2708" alt="Overview with the health score in Tech Vitals on iPhone"></button>
+  </section>
+  <section class="an" aria-labelledby="h-an"><h2 id="h-an">Android devices</h2>
+    <p>Tech Vitals for Android phones and tablets. It’s in development and coming to Google Play.</p>
+    <div class="acts"><a class="btn" href="android/">See it on Android devices</a></div>
+    <button class="dev" type="button" aria-label="Enlarge: Overview with the health score in Tech Vitals on an Android phone"><img class="lt" loading="lazy" src="img/android-phone-overview-light.webp" width="1410" height="2968" alt="Overview with the health score in Tech Vitals on an Android phone"><img class="dk" loading="lazy" src="img/android-phone-overview-dark.webp" width="1410" height="2968" alt="Overview with the health score in Tech Vitals on an Android phone"></button>
+  </section>
+</div>
 
-<section id="services"><div class="wrap">
-  <h2>What I can build for you</h2>
-  <div class="jobs">
-    <div><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="12" y="4" width="20" height="36" rx="5"/><path d="M19 9h6"/></svg><h3>A new iPhone and iPad app</h3><p>Designed and built in SwiftUI, so it looks and behaves the way people expect on their device.</p></div>
-    <div><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="10" y="11" width="24" height="22" rx="6"/><path d="M15 11l1-7h12l1 7M15 33l1 7h12l1-7M22 17v5l4 2"/></svg><h3>Your app on Apple Watch or Mac</h3><p>Tech Vitals runs on both. I can do the same for an app you already have.</p></div>
-    <div><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="5" y="5" width="15" height="15" rx="4"/><rect x="24" y="5" width="15" height="15" rx="4"/><rect x="5" y="24" width="34" height="15" rx="4"/></svg><h3>Widgets, Siri and Shortcuts</h3><p>Put the one thing people open your app for on their Home Screen, Lock Screen or in a voice command.</p></div>
-    <div><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="4"/><path d="M13.500 30.500a12 12 0 0 1 0-17M30.500 13.500a12 12 0 0 1 0 17M8 36a20 20 0 0 1 0-28M36 8a20 20 0 0 1 0 28"/></svg><h3>Apps that use the hardware</h3><p>Bluetooth, motion sensors, cameras, audio, location, haptics and Face ID.</p></div>
-  </div>
+<section id="support"><div class="wrap help">
+  <div><h2>Support</h2><p class="big">Something not working, or a question about an app? Start here.</p></div>
+  <ul>
+    <li><a href="https://singhcomputesolutions.github.io/tech-vitals/">Tech Vitals help</a><p>Answers about the trial, the subscription, battery health and permissions on Apple devices.</p></li>
+    <li><a href="https://singhcomputesolutions.github.io/tech-vitals/privacy-policy.html">Privacy policy</a><p>What Tech Vitals does with information, on Apple and on Android devices.</p></li>
+    <li><a href="mailto:singhsubham599@icloud.com?subject=Support">Email support</a><p>Write to singhsubham599@icloud.com. Say which device and system version you use, and what happened.</p></li>
+  </ul>
 </div></section>
 
 <div class="contact" id="contact"><div class="wrap">
@@ -230,7 +229,7 @@ dialog button{position:fixed;top:14px;right:22px;z-index:2;min-height:44px;paddi
 </div></div>
 </main>
 <footer><div class="wrap">
-  <p>Apple, Apple Watch, Face ID, iPad, iPad Pro, iPhone, Mac, MacBook Pro and Siri are trademarks of Apple Inc., registered in the U.S. and other countries. Singh Compute Solutions is an independent developer and is not affiliated with Apple. App screens were captured in simulators and on a Mac, with some sample readings.</p>
+  <p>Apple, Apple Watch, Face ID, iPad, iPad Pro, iPhone, Mac, MacBook Pro and Siri are trademarks of Apple Inc., registered in the U.S. and other countries. Android, Google Play and Pixel are trademarks of Google LLC. Singh Compute Solutions is an independent developer and is not affiliated with Apple or Google. App screens show some sample readings.</p>
   <div><span>Singh Compute Solutions</span><a href="https://singhcomputesolutions.github.io/tech-vitals/">Tech Vitals support</a><a href="https://singhcomputesolutions.github.io/tech-vitals/privacy-policy.html">Privacy policy</a><a href="mailto:singhsubham599@icloud.com">singhsubham599@icloud.com</a></div>
 </div></footer>
 
@@ -258,44 +257,6 @@ dialog button{position:fixed;top:14px;right:22px;z-index:2;min-height:44px;paddi
   });
   document.addEventListener('themechange', label);
   label();
-
-  // The 6 by 12 grid from Tech Vitals' touch screen test
-  const COLS = 6, ROWS = 12, grid = $('grid'), hint = $('hint'), test = $('test');
-  const cells = Array.from({ length: COLS * ROWS }, () => grid.appendChild(document.createElement('i')));
-  let left = 0;
-  const stop = msg => { grid.classList.remove('on'); hint.textContent = msg; test.textContent = 'Try its touch screen test'; };
-  test.addEventListener('click', () => {
-    if (grid.classList.contains('on')) return stop('');
-    cells.forEach(c => c.classList.remove('off'));
-    left = cells.length;
-    grid.classList.add('on');
-    hint.textContent = 'Swipe over every square';
-    test.textContent = 'Stop the test';
-  });
-  const touch = (x, y) => {
-    const b = grid.getBoundingClientRect();
-    const c = Math.floor((x - b.left) / b.width * COLS), r = Math.floor((y - b.top) / b.height * ROWS);
-    const cell = c >= 0 && c < COLS && cells[r * COLS + c];
-    if (!cell || cell.classList.contains('off')) return;
-    cell.classList.add('off');
-    hint.textContent = `${cells.length - --left} of ${cells.length} squares`;
-    if (!left) setTimeout(stop, 500, 'Touch screen passed');
-  };
-  // Fast swipes arrive as widely spaced points, so fill in the line between them.
-  let last = null;
-  grid.addEventListener('pointerdown', e => { last = [e.clientX, e.clientY]; touch(...last); });
-  grid.addEventListener('pointermove', e => {
-    const to = [e.clientX, e.clientY], from = last || to;
-    const steps = Math.ceil(Math.hypot(to[0] - from[0], to[1] - from[1]) / 8) || 1;
-    for (let i = 1; i <= steps; i++) touch(from[0] + (to[0] - from[0]) * i / steps, from[1] + (to[1] - from[1]) * i / steps);
-    last = to;
-  });
-  grid.addEventListener('pointerleave', () => { last = null; });
-
-  // On phones the three screens scroll sideways: start on the health score
-  const line = $('line');
-  const mid = line.children[1];
-  line.scrollLeft = mid.offsetLeft - line.offsetLeft - (line.clientWidth - mid.offsetWidth) / 2;
 
   // Enlarge a device picture to its full size, starting at the middle
   const big = $('big'), pane = big.firstElementChild, full = pane.firstElementChild;
